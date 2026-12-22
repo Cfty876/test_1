@@ -4,7 +4,6 @@
 .submission-switch a[aria-current=page]{background:white;color:#c70027;box-shadow:0 1px 4px #20202412}
 .platform-form-card .help-area-description{white-space:normal;line-height:1.4;font-size:12px}
 .platform-form-card [role=checkbox]{min-height:84px}
-.platform-home .home-actions a{min-height:52px;text-decoration:none}
 .platform-home .areas-heading-row p{font-size:16px;line-height:1.6;max-width:48ch;margin-top:16px}
 .submission-switch a:focus-visible{outline:3px solid #df002b;outline-offset:4px}
 .application-form-heading{margin-bottom:10px;min-width:0}
@@ -16,6 +15,4 @@
 .platform-form-card .application-form-fields .optional-contact-field>label{display:flex}
 .platform-form-card .application-form-fields .pervik-input{min-width:0;max-width:100%;font:400 16px/1.5 var(--font-text)}
 .platform-form-card .application-form-fields>button[type=submit]{height:auto;min-height:50px;padding:12px 16px;line-height:1.5;white-space:normal;box-shadow:none}
-@media(max-width:700px){.platform-home .home-actions{display:flex;flex-direction:column;align-items:stretch}.platform-home .home-actions a{width:100%;justify-content:center;font-size:15px}.platform-form-card{max-width:600px}.submission-switch a{font-size:13px}.platform-home .areas-heading-row p{font-size:14px}}
-
-.platform-home .home-actions .home-login{display:inline-flex!important;align-items:center;justify-content:center;border:1px solid #df002b;color:#bd0024;background:#fff;gap:12px}
+@media(max-width:700px){.platform-form-card{max-width:600px}.submission-switch a{font-size:13px}.platform-home .areas-heading-row p{font-size:14px}}

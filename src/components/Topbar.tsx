@@ -45,25 +45,24 @@ export const Topbar: React.FC<TopbarProps> = ({
   }
   useEffect(()=>{setProfile(null);setProfileError('');setProfileOpen(false);const controller=new AbortController();void loadProfile(controller.signal);return()=>controller.abort();},[login]);
   useLiveRefresh(loadProfile,Boolean(login)&&currentView==='cabinet');
+  const publicView = ['home', 'initiatives', 'initiative', 'not-found'].includes(currentView);
+  const brand = (
+    <button
+      type="button"
+      onClick={() => { onGoHome(); if (currentView === 'home') { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); } }}
+      className="brand-home" title="Первик — на главную"
+      aria-label="Совет Первых местного отделения города Екатеринбург — на главную"
+    >
+      <img className="brand-logo" src="/brand/ekb-council-logo.svg" alt="Логотип Совета Первых местного отделения города Екатеринбург" />
+      <span className="brand-divider" />
+      <span className="brand-location">Екатеринбург</span>
+    </button>
+  );
   return (
-    <header className={`platform-topbar w-full sticky top-0 z-30 ${['home', 'initiatives', 'initiative', 'not-found'].includes(currentView) ? 'platform-topbar-home' : ''}`}>
+    <header className={`platform-topbar w-full sticky top-0 z-30 ${publicView ? 'platform-topbar-home' : ''}`}>
       <div className="platform-topbar-inner max-w-[1200px] mx-auto px-4 sm:px-8 h-[64px] max-[420px]:h-[56px] flex items-center justify-between">
-        {/* Logo */}
-        <button
-          type="button"
-          onClick={() => { onGoHome(); if (currentView === 'home') { window.dispatchEvent(new Event('pervik:home-top')); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); } }}
-          className="flex items-center gap-1.5 text-left focus:outline-none group cursor-pointer"
-          aria-label="Совет Первых местного отделения города Екатеринбург — на главную"
-        >
-          <img className="brand-logo" src="/brand/ekb-council-logo.svg" alt="Логотип Совета Первых местного отделения города Екатеринбург" />
-          <span className="brand-divider" />
-          <span className="brand-location">Совет Первых местного отделения города Екатеринбург</span>
-        </button>
-
-        {/* Right side controls by screen */}
-        {['home', 'initiatives', 'initiative', 'not-found'].includes(currentView) && <HomeNavigation isHome={currentView === 'home'} onHomeSection={onHomeSection} signedIn={Boolean(currentUser)} onLogin={onOpenLogin} onStart={onStart} onTrack={onTrack} onHome={onGoHome} onIdeas={onIdeas} />}
-
-        {currentView !== 'home' && currentView !== 'initiatives' && currentView !== 'initiative' && currentView !== 'not-found' && <div className="flex items-center gap-3">
+        {publicView ? <HomeNavigation brand={brand} isHome={currentView === 'home'} onHomeSection={onHomeSection} signedIn={Boolean(currentUser)} onLogin={onOpenLogin} onStart={onStart} onTrack={onTrack} onHome={onGoHome} onIdeas={onIdeas} /> : brand}
+        {!publicView && <div className="flex items-center gap-3">
 
           {(currentView === 'form' || currentView === 'track') && (
             <button

@@ -1,10 +1,10 @@
 import { INITIATIVE_DIRECTIONS } from './initiativeDirections.ts';
 
 export const ACTIVIST_DIRECTIONS = [
-  { id: 'IT', label: 'Технологии', description: 'Создавать сайты и ботов, работать с данными, настраивать звук и свет' },
-  { id: 'Медиа', label: 'Творчество', description: 'Снимать и монтировать видео, писать тексты, оформлять проекты, выступать на сцене' },
-  { id: 'Мероприятия', label: 'Организация', description: 'Собирать команду, придумывать программу, проводить встречи, игры и турниры' },
-  { id: 'Волонтёрство', label: 'Помощь', description: 'Быть наставником, помогать людям и животным, заботиться о природе и городе' },
+  { id: 'IT', label: 'Технологии', description: 'Сайты, боты, звук и свет' },
+  { id: 'Медиа', label: 'Творчество', description: 'Фото, тексты, дизайн и сцена' },
+  { id: 'Мероприятия', label: 'Организация', description: 'Команды, встречи и события' },
+  { id: 'Волонтёрство', label: 'Помощь', description: 'Люди, животные и природа' },
 ] as const;
 export type DirectionKind = 'initiative' | 'activist';
 export interface DirectionOption { id: string; label: string; description: string }

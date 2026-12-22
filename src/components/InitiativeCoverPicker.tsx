@@ -2,7 +2,7 @@ import type { InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { INITIATIVE_DIRECTIONS, directionLabel } from '../utils/initiativeDirections.ts';
 import { useId, useState } from 'react';
 import { X } from 'lucide-react';
-import { INITIATIVE_COVERS, initiativeCover } from '../utils/initiativeCovers.ts';
+import { INITIATIVE_COVERS, coverImage, initiativeCover } from '../utils/initiativeCovers.ts';
 import type { PublicInitiative } from '../utils/publicInitiatives.ts';
 import { platformRequest } from '../utils/platformApi.ts';
 import { ModalDialog } from './ModalDialog.tsx';
@@ -14,7 +14,7 @@ export function InitiativeCoverPicker({ value, onChange, disabled = false }: { v
     <legend>Обложка инициативы</legend>
     <p>Выбрано: <strong>{selected?.label}</strong>. Текст инициативы не меняет изображение.</p>
     <div className="cover-picker-grid">{INITIATIVE_COVERS.map(cover => <label key={cover.id} className={value === cover.id ? 'cover-option is-selected' : 'cover-option'}>
-      <img src={`/illustrations/initiatives/${cover.id}.svg`} alt="" width={900} height={540} loading="lazy" />
+      <img src={coverImage(cover.id).thumbnail} alt="" width={360} height={216} loading="lazy" />
       <span><input type="radio" name={name} value={cover.id} checked={value === cover.id} onChange={() => onChange(cover.id)} />{cover.label}</span>
     </label>)}</div>
   </fieldset>;
@@ -22,7 +22,7 @@ export function InitiativeCoverPicker({ value, onChange, disabled = false }: { v
 
 export function InitiativeCoverManager({ initiatives, onRefresh }: { initiatives: PublicInitiative[]; onRefresh: () => Promise<void> }) {
   const [editing, setEditing] = useState<PublicInitiative | null>(null);
-  const [coverId, setCoverId] = useState('community');
+  const [coverId, setCoverId] = useState('festival');
   const [direction, setDirection] = useState<InitiativeDirection | ''>('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -46,7 +46,7 @@ export function InitiativeCoverManager({ initiatives, onRefresh }: { initiatives
       <p>Выберите инициативу, чтобы уточнить направление и выбрать изображение.</p>
       <label className="cover-search">Найти инициативу<input type="search" className="pervik-input" value={query} onChange={event => setQuery(event.target.value)} /></label>
       <div className="cover-manager-list">{filtered.slice(0, 12).map(item => <div className="cover-manager-row" key={item.id}>
-        <img src={initiativeCover(item).src} alt="" width={120} height={72} loading="lazy" />
+        <img src={initiativeCover(item).thumbnail} alt="" width={120} height={72} loading="lazy" />
         <div><strong>{item.title}</strong><span>{directionLabel(item)} · {initiativeCover(item).label}</span></div>
         <button type="button" className="cabinet-button" aria-label={`Изменить обложку: ${item.title}`} onClick={() => { setEditing(item); setDirection(item.direction || ''); setCoverId(initiativeCover(item).id); setError(''); setNotice(''); }}>Изменить</button>
       </div>)}</div>

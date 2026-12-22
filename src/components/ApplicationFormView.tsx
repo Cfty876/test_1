@@ -3,7 +3,6 @@ import { ACTIVIST_DIRECTIONS } from '../utils/participantDirections.ts';
 import type { InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { isInitiativeDirection } from '../utils/initiativeDirections.ts';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeftIcon } from './Icons.tsx';
 import type { PublicInitiative } from '../utils/publicInitiatives.ts';
 import { PARTICIPATION_OPTIONS } from './ParticipationSelect.tsx';
 import { createTrackingCode } from '../utils/applicationJourney.ts';
@@ -40,8 +39,6 @@ export interface ApplicationFormData {
 interface ApplicationFormViewProps {
   mode?: 'initiative' | 'activist';
   initialDirection?: InitiativeDirection;
-  onGoHome: () => void;
-  backLabel?: string;
   onSubmitSuccess: (data: ApplicationFormData) => Promise<void>;
   initialHelpArea: HelpArea;
   initialInitiative: PublicInitiative | null;
@@ -61,10 +58,8 @@ function readDraft(context: string): FormDraft | null {
 }
 
 export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
-  onGoHome,
   mode = 'initiative',
-  initialDirection = 'education',
-  backLabel = 'На главную',
+  initialDirection,
   onSubmitSuccess,
   initialHelpArea,
   initialInitiative,
@@ -86,7 +81,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
     isInitiative: !initialInitiative && mode === 'initiative',
     participationRole: initialImplementation && initialImplementation.volunteerSlots > initialImplementation.volunteersAccepted ? 'volunteer' : 'activist',
   };
-  const [formData, setFormData] = useState<ApplicationFormData>(() => savedDraft ? { ...savedDraft.data, direction: isInitiativeDirection(new URLSearchParams(location.search).get('direction')) ? initialDirection : isInitiativeDirection(savedDraft.data.direction) ? savedDraft.data.direction : initialDirection, phone: savedDraft.data.phone ? formatRussianPhone(savedDraft.data.phone) : '' } : defaultData);
+  const [formData, setFormData] = useState<ApplicationFormData>(() => savedDraft ? { ...savedDraft.data, direction: initialDirection ?? (isInitiativeDirection(savedDraft.data.direction) ? savedDraft.data.direction : undefined), phone: savedDraft.data.phone ? formatRussianPhone(savedDraft.data.phone) : '' } : defaultData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [directionError, setDirectionError] = useState(false);
@@ -94,15 +89,16 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   useEffect(() => { setPrivacyAcknowledged(false); }, [context]);
   const submission = useRef(savedDraft?.submission || { fingerprint: '', id: '', code: '' });
   const submitted = useRef(false);
-  const [draftCleared, setDraftCleared] = useState(false);
+  const hasDraft = [formData.name, formData.description, formData.phone, formData.email, formData.vkUrl, formData.customCategoryText].some(value => value?.trim())
+    || (formData.isInitiative ? formData.direction !== initialDirection : Boolean(formData.helpAreas?.length));
   useEffect(() => {
     if (submitted.current) return;
-    if (![formData.name, formData.description, formData.phone, formData.email, formData.customCategoryText || ''].some((value) => value.trim())) {
+    if (!hasDraft) {
       try { sessionStorage.removeItem(`${DRAFT_KEY}:${context}`); } catch { /* Storage may be unavailable. */ }
       return;
     }
     try { sessionStorage.setItem(`${DRAFT_KEY}:${context}`, JSON.stringify({ context, data: formData, submission: submission.current })); } catch { /* Form remains usable with storage disabled. */ }
-  }, [formData, context]);
+  }, [formData, context, hasDraft]);
   const isSupport = Boolean(initialInitiative && formData.category === 'Хочу помочь инициативе');
 
   const isCustomOption = formData.category === 'Свой вариант (указать область)';
@@ -154,35 +150,15 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   return (
     <div className="platform-form-wrap flex-1 flex flex-col justify-center items-center px-4 py-8 sm:py-12">
       <main data-validation-scope className="platform-form-card w-full max-w-[560px] bg-[#FFFFFF] rounded-[16px] border border-[#E8EAEE] p-6 sm:p-8 shadow-sm text-left">
-        {/* Back Link */}
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="inline-flex items-center gap-1.5 text-[13px] text-[#6B7280] hover:text-[#0F1115] mb-5 transition-colors cursor-pointer group"
-        >
-          <ArrowLeftIcon
-            size={14}
-            strokeWidth={2.2}
-            className="transition-transform group-hover:-translate-x-0.5"
-          />
-          <span>{backLabel}</span>
-        </button>
-
-        {/* Heading */}
-        <div className="application-form-heading">
-          <h1 className="text-[24px] font-bold text-[#0F1115] tracking-tight leading-tight">
-            {isInitiativeOption ? 'Предложить инициативу' : isSupport ? 'Помочь проекту' : 'Стать активистом'}
-          </h1>
-        </div>
-        <p className="text-[14px] text-[#6B7280] mb-6">
-          {isInitiativeOption ? 'Есть идея для города? Расскажи, что хочешь изменить и какая поддержка нужна.' : isSupport ? 'Расскажи о себе и о том, чем можешь помочь команде проекта.' : 'Выбери направления, в которых хочешь помогать. Расскажи о своих навыках — команда свяжется с тобой.'}
-        </p>
-        <div className="application-draft-note"><p><span className="mobile-copy">Черновик в этой вкладке</span><span className="desktop-copy">{savedDraft && !draftCleared ? 'Черновик восстановлен. ' : ''}Текст и контакты сохраняются в этой вкладке, чтобы не потерять их при обновлении страницы.</span></p><button type="button" disabled={isSubmitting} data-clear-validation onClick={() => { setFormData(defaultData); setPrivacyAcknowledged(false); submission.current = { fingerprint: '', id: '', code: '' }; setSubmitError(''); setDraftCleared(true); try { sessionStorage.removeItem(`${DRAFT_KEY}:${context}`); } catch { /* Storage may be unavailable. */ } }}><span className="desktop-copy">Очистить черновик</span><span className="mobile-copy">Очистить</span></button></div>
-
-        {!isSupport && <nav className="submission-switch" aria-label="Выбор формы"><a href="/?view=form&kind=initiative" aria-current={isInitiativeOption ? 'page' : undefined}>Своя инициатива</a><a href="/?view=form&kind=activist" aria-current={isActivist ? 'page' : undefined}>Я — активист</a></nav>}
-        {/* Form */}
+        <header className="application-form-heading">
+          <h1>{isInitiativeOption ? 'Твоя идея' : isSupport ? 'Помочь проекту' : 'Стать активистом'}</h1>
+        </header>
+        {!isSupport && <nav className="submission-switch" aria-label="Выбор формы">
+          <a href="/?view=form&kind=initiative" aria-current={isInitiativeOption ? 'page' : undefined}>Инициатива</a>
+          <a href="/?view=form&kind=activist" aria-current={isActivist ? 'page' : undefined}>Активист</a>
+        </nav>}
         <form onSubmit={handleSubmit} className="application-form">
-          {isSupport && <div className="application-support-context"><span>ПРИСОЕДИНИТЬСЯ К ПРОЕКТУ</span><strong>{initialInitiative!.title}</strong><p>{initialImplementation ? `${initialImplementation.organization} · ответственный ${initialImplementation.ownerName}` : 'Расскажи, чем готов помочь. Команда Совета получит отклик вместе со ссылкой на эту инициативу.'}</p></div>}
+          {isSupport && <div className="application-support-context"><strong>{initialInitiative!.title}</strong><p>{initialImplementation ? `${initialImplementation.organization} · ответственный ${initialImplementation.ownerName}` : 'Отклик получит команда проекта.'}</p></div>}
           <fieldset disabled={isSubmitting} className="application-form-fields">
           <legend className="sr-only">Данные заявки</legend>
           {/* Имя */}
@@ -204,7 +180,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
           </div>
 
 
-          {isSupport && initialImplementation && <div><label htmlFor="event-participation-role" className="block text-[13px] font-medium mb-1.5">В какой роли хочешь участвовать?</label><select id="event-participation-role" className="pervik-input" required value={formData.participationRole} onChange={(event) => setFormData({ ...formData, participationRole: event.target.value as ParticipationRole })}><option value="activist" disabled={initialImplementation.activistSlots <= initialImplementation.activistsAccepted}>Активист · свободно {Math.max(0, initialImplementation.activistSlots - initialImplementation.activistsAccepted)}</option><option value="volunteer" disabled={initialImplementation.volunteerSlots <= initialImplementation.volunteersAccepted}>Волонтёр · свободно {Math.max(0, initialImplementation.volunteerSlots - initialImplementation.volunteersAccepted)}</option></select><p className="journey-hint">Команда подтвердит участие после рассмотрения отклика.</p></div>}
+          {isSupport && initialImplementation && <div><label htmlFor="event-participation-role" className="block text-[13px] font-medium mb-1.5">Твоя роль</label><select id="event-participation-role" className="pervik-input" required value={formData.participationRole} onChange={(event) => setFormData({ ...formData, participationRole: event.target.value as ParticipationRole })}><option value="activist" disabled={initialImplementation.activistSlots <= initialImplementation.activistsAccepted}>Активист · свободно {Math.max(0, initialImplementation.activistSlots - initialImplementation.activistsAccepted)}</option><option value="volunteer" disabled={initialImplementation.volunteerSlots <= initialImplementation.volunteersAccepted}>Волонтёр · свободно {Math.max(0, initialImplementation.volunteerSlots - initialImplementation.volunteersAccepted)}</option></select></div>}
 
           {/* Свой текст, если выбран «Свой вариант» */}
           {isCustomOption && (
@@ -217,7 +193,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
                 type="text"
                 required
                 maxLength={120}
-                placeholder="Например: Звукорежиссура, проведение квиза, графический дизайн"
+                placeholder="Например, настроить звук или провести квиз"
                 value={formData.customCategoryText || ''}
                 onChange={(e) => setFormData({ ...formData, customCategoryText: e.target.value })}
                 className="pervik-input bg-white"
@@ -231,7 +207,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
           {/* Описание */}
           <div>
             <label htmlFor="form-description" className="block text-[13px] font-medium text-[#0F1115] mb-1.5">
-              {isInitiativeOption ? 'Суть инициативы или идеи' : isSupport ? 'Чем ты готов помочь проекту?' : 'Твои навыки и готовность помогать'}
+              {isInitiativeOption ? 'Что хочешь сделать?' : isSupport ? 'Чем ты готов помочь проекту?' : 'Что тебе интересно делать?'}
             </label>
             <textarea
               id="form-description"
@@ -240,8 +216,8 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
               rows={3}
               placeholder={
                 isInitiativeOption
-                  ? 'Опиши идею: для кого она, что требуется для реализации, какую пользу принесёт отделению или городу'
-                  : 'Что тебе нравится делать? Есть ли опыт? Когда и как часто можешь помогать? Можно начать без опыта.'
+                  ? 'Для кого эта идея? Что нужно, чтобы её воплотить?'
+                  : 'Расскажи о своих навыках и когда можешь помочь'
               }
               value={formData.description}
               onChange={(e) => { e.target.setCustomValidity(''); setFormData({ ...formData, description: e.target.value }); }}
@@ -266,7 +242,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
 
             <div>
               <label htmlFor="form-email" className="block text-[13px] font-medium text-[#0F1115] mb-1.5">
-                Email
+                Почта
               </label>
               <input
                 id="form-email"
@@ -286,12 +262,12 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
 
           {/* Кнопка отправки */}
           <div className="optional-contact-field">
-            <label htmlFor="form-vk">Страница ВКонтакте <span>Необязательно</span></label>
+            <label htmlFor="form-vk">ВКонтакте <span>Необязательно</span></label>
             <input id="form-vk" type="url" maxLength={500} autoComplete="url" className="pervik-input" placeholder="https://vk.com/твой_профиль" value={formData.vkUrl || ''}
               onChange={event => { event.target.setCustomValidity(''); setFormData({ ...formData, vkUrl: event.target.value }); }}
               onBlur={event => { const normalized = normalizeVkUrl(event.target.value); if (normalized !== null) setFormData(previous => ({ ...previous, vkUrl: normalized })); }}
               aria-describedby="form-vk-hint" />
-            <p id="form-vk-hint">Команде будет проще связаться с тобой. Ссылка не появится на публичной доске.</p>
+            <p id="form-vk-hint">Контакты видит только команда.{isInitiativeOption && ' После одобрения имя и описание появятся в каталоге.'}</p>
           </div>
           <PrivacyAcknowledgement checked={privacyAcknowledged} onChange={setPrivacyAcknowledged} />
           <button
@@ -299,18 +275,23 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
             disabled={isSubmitting}
             className="w-full h-12 rounded-[10px] bg-[#E60023] hover:bg-[#CC001F] text-white font-semibold text-[15px] transition-all shadow-sm active:scale-[0.99] cursor-pointer mt-2"
           >
-            {isSubmitting ? 'Отправляем…' : isInitiativeOption ? 'Отправить инициативу' : isSupport ? 'Отправить отклик' : 'Отправить анкету активиста'}
+            {isSubmitting ? 'Отправляем…' : isInitiativeOption ? 'Отправить идею' : isSupport ? 'Отправить отклик' : 'Отправить анкету'}
           </button>
           </fieldset>
           {submitError && <p className="inline-error" role="alert">{submitError}</p>}
 
-          {/* Примечание */}
-          <p className="text-center text-[12px] text-[#6B7280] pt-1">
-            После отправки получишь личный код для проверки статуса и доработки заявки
-          </p>
-          {isActivist && <p className="journey-hint">Анкета и контакты доступны команде Совета. Анкета активиста не публикуется в каталоге инициатив.</p>}
-          {isInitiativeOption && <p className="text-[12px] text-[#6B7280] leading-relaxed">Имя автора и описание одобренной инициативы появятся в открытом каталоге. Телефон и почта на главной странице не публикуются.</p>}
         </form>
+        {hasDraft && <div className="application-draft-note">
+          <p>Черновик в этой вкладке</p>
+          <button type="button" disabled={isSubmitting} data-clear-validation onClick={() => {
+            setFormData(defaultData);
+            setPrivacyAcknowledged(false);
+            setDirectionError(false);
+            submission.current = { fingerprint: '', id: '', code: '' };
+            setSubmitError('');
+          }}>Очистить</button>
+        </div>}
+
       </main>
     </div>
   );

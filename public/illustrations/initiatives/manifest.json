@@ -1,176 +1,137 @@
 [
   {
-    "id": "cleanup",
-    "label": "Чистый город",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/cleanup.svg"
-  },
-  {
-    "id": "recycling",
-    "label": "Раздельный сбор",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/recycling.svg"
-  },
-  {
-    "id": "planting",
-    "label": "Озеленение",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/planting.svg"
-  },
-  {
-    "id": "animals",
-    "label": "Помощь животным",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/animals.svg"
-  },
-  {
-    "id": "food",
-    "label": "Сбор вещей и продуктов",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/food.svg"
-  },
-  {
-    "id": "elders",
-    "label": "Забота о старших",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/elders.svg"
-  },
-  {
-    "id": "volunteers",
-    "label": "Команда волонтёров",
-    "area": "Волонтёрство",
-    "src": "/illustrations/initiatives/volunteers.svg"
+    "id": "contest",
+    "label": "Конкурсы и награды",
+    "area": "Мероприятия",
+    "thumbnail": "/illustrations/initiatives/3d/contest-360.webp",
+    "src": "/illustrations/initiatives/3d/contest-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/contest-360.webp 360w, /illustrations/initiatives/3d/contest-750.webp 750w, /illustrations/initiatives/3d/contest-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/contest-1440.webp"
   },
   {
     "id": "festival",
-    "label": "Городской фестиваль",
+    "label": "Фестивали и праздники",
     "area": "Мероприятия",
-    "src": "/illustrations/initiatives/festival.svg"
+    "thumbnail": "/illustrations/initiatives/3d/festival-360.webp",
+    "src": "/illustrations/initiatives/3d/festival-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/festival-360.webp 360w, /illustrations/initiatives/3d/festival-750.webp 750w, /illustrations/initiatives/3d/festival-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/festival-1440.webp"
   },
   {
-    "id": "concert",
-    "label": "Концерт и музыка",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/concert.svg"
-  },
-  {
-    "id": "theatre",
-    "label": "Театр и сцена",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/theatre.svg"
+    "id": "volunteers",
+    "label": "Волонтёры и команда",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/volunteers-360.webp",
+    "src": "/illustrations/initiatives/3d/volunteers-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/volunteers-360.webp 360w, /illustrations/initiatives/3d/volunteers-750.webp 750w, /illustrations/initiatives/3d/volunteers-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/volunteers-1440.webp"
   },
   {
     "id": "sport",
-    "label": "Командный спорт",
+    "label": "Спорт и турниры",
     "area": "Мероприятия",
-    "src": "/illustrations/initiatives/sport.svg"
-  },
-  {
-    "id": "running",
-    "label": "Забеги и движение",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/running.svg"
-  },
-  {
-    "id": "games",
-    "label": "Настольные игры",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/games.svg"
-  },
-  {
-    "id": "workshop",
-    "label": "Творческая мастерская",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/workshop.svg"
-  },
-  {
-    "id": "reading",
-    "label": "Книги и чтение",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/reading.svg"
-  },
-  {
-    "id": "science",
-    "label": "Наука и исследования",
-    "area": "IT",
-    "src": "/illustrations/initiatives/science.svg"
-  },
-  {
-    "id": "education",
-    "label": "Учёба и наставничество",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/education.svg"
-  },
-  {
-    "id": "history",
-    "label": "История и наследие",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/history.svg"
+    "thumbnail": "/illustrations/initiatives/3d/sport-360.webp",
+    "src": "/illustrations/initiatives/3d/sport-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/sport-360.webp 360w, /illustrations/initiatives/3d/sport-750.webp 750w, /illustrations/initiatives/3d/sport-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/sport-1440.webp"
   },
   {
     "id": "tourism",
     "label": "Походы и маршруты",
     "area": "Мероприятия",
-    "src": "/illustrations/initiatives/tourism.svg"
+    "thumbnail": "/illustrations/initiatives/3d/tourism-360.webp",
+    "src": "/illustrations/initiatives/3d/tourism-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/tourism-360.webp 360w, /illustrations/initiatives/3d/tourism-750.webp 750w, /illustrations/initiatives/3d/tourism-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/tourism-1440.webp"
+  },
+  {
+    "id": "concert",
+    "label": "Музыка и сцена",
+    "area": "Мероприятия",
+    "thumbnail": "/illustrations/initiatives/3d/concert-360.webp",
+    "src": "/illustrations/initiatives/3d/concert-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/concert-360.webp 360w, /illustrations/initiatives/3d/concert-750.webp 750w, /illustrations/initiatives/3d/concert-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/concert-1440.webp"
+  },
+  {
+    "id": "workshop",
+    "label": "Творчество и дизайн",
+    "area": "Мероприятия",
+    "thumbnail": "/illustrations/initiatives/3d/workshop-360.webp",
+    "src": "/illustrations/initiatives/3d/workshop-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/workshop-360.webp 360w, /illustrations/initiatives/3d/workshop-750.webp 750w, /illustrations/initiatives/3d/workshop-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/workshop-1440.webp"
   },
   {
     "id": "photography",
-    "label": "Фотография",
+    "label": "Фото и медиа",
     "area": "Медиа",
-    "src": "/illustrations/initiatives/photography.svg"
+    "thumbnail": "/illustrations/initiatives/3d/photography-360.webp",
+    "src": "/illustrations/initiatives/3d/photography-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/photography-360.webp 360w, /illustrations/initiatives/3d/photography-750.webp 750w, /illustrations/initiatives/3d/photography-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/photography-1440.webp"
   },
   {
-    "id": "video",
-    "label": "Видео и кино",
-    "area": "Медиа",
-    "src": "/illustrations/initiatives/video.svg"
-  },
-  {
-    "id": "journalism",
-    "label": "Журналистика",
-    "area": "Медиа",
-    "src": "/illustrations/initiatives/journalism.svg"
-  },
-  {
-    "id": "design",
-    "label": "Дизайн и визуальная культура",
-    "area": "Медиа",
-    "src": "/illustrations/initiatives/design.svg"
-  },
-  {
-    "id": "podcast",
-    "label": "Подкасты и звук",
-    "area": "Медиа",
-    "src": "/illustrations/initiatives/podcast.svg"
+    "id": "education",
+    "label": "Учёба и наука",
+    "area": "Мероприятия",
+    "thumbnail": "/illustrations/initiatives/3d/education-360.webp",
+    "src": "/illustrations/initiatives/3d/education-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/education-360.webp 360w, /illustrations/initiatives/3d/education-750.webp 750w, /illustrations/initiatives/3d/education-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/education-1440.webp"
   },
   {
     "id": "coding",
-    "label": "Программирование",
+    "label": "Технологии и IT",
     "area": "IT",
-    "src": "/illustrations/initiatives/coding.svg"
+    "thumbnail": "/illustrations/initiatives/3d/coding-360.webp",
+    "src": "/illustrations/initiatives/3d/coding-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/coding-360.webp 360w, /illustrations/initiatives/3d/coding-750.webp 750w, /illustrations/initiatives/3d/coding-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/coding-1440.webp"
   },
   {
-    "id": "robotics",
-    "label": "Робототехника",
-    "area": "IT",
-    "src": "/illustrations/initiatives/robotics.svg"
+    "id": "animals",
+    "label": "Помощь животным",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/animals-360.webp",
+    "src": "/illustrations/initiatives/3d/animals-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/animals-360.webp 360w, /illustrations/initiatives/3d/animals-750.webp 750w, /illustrations/initiatives/3d/animals-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/animals-1440.webp"
   },
   {
-    "id": "apps",
-    "label": "Сайты и приложения",
-    "area": "IT",
-    "src": "/illustrations/initiatives/apps.svg"
+    "id": "food",
+    "label": "Сбор вещей и продуктов",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/food-360.webp",
+    "src": "/illustrations/initiatives/3d/food-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/food-360.webp 360w, /illustrations/initiatives/3d/food-750.webp 750w, /illustrations/initiatives/3d/food-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/food-1440.webp"
   },
   {
-    "id": "security",
-    "label": "Цифровая безопасность",
-    "area": "IT",
-    "src": "/illustrations/initiatives/security.svg"
+    "id": "cleanup",
+    "label": "Чистый город",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/cleanup-360.webp",
+    "src": "/illustrations/initiatives/3d/cleanup-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/cleanup-360.webp 360w, /illustrations/initiatives/3d/cleanup-750.webp 750w, /illustrations/initiatives/3d/cleanup-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/cleanup-1440.webp"
   },
   {
-    "id": "community",
-    "label": "Городские сообщества",
-    "area": "Мероприятия",
-    "src": "/illustrations/initiatives/community.svg"
+    "id": "planting",
+    "label": "Озеленение",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/planting-360.webp",
+    "src": "/illustrations/initiatives/3d/planting-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/planting-360.webp 360w, /illustrations/initiatives/3d/planting-750.webp 750w, /illustrations/initiatives/3d/planting-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/planting-1440.webp"
+  },
+  {
+    "id": "recycling",
+    "label": "Раздельный сбор",
+    "area": "Волонтёрство",
+    "thumbnail": "/illustrations/initiatives/3d/recycling-360.webp",
+    "src": "/illustrations/initiatives/3d/recycling-750.webp",
+    "srcSet": "/illustrations/initiatives/3d/recycling-360.webp 360w, /illustrations/initiatives/3d/recycling-750.webp 750w, /illustrations/initiatives/3d/recycling-1440.webp 1440w",
+    "full": "/illustrations/initiatives/3d/recycling-1440.webp"
   }
 ]

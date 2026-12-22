@@ -130,7 +130,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           className="login-close"
         >
           <CrossIcon size={18} strokeWidth={2} />
-          <span>Закрыть</span>
         </button>
 
         <div className="login-brand">
@@ -140,7 +139,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         <main className="login-main">
           <div className="login-card modal-animate">
             <h1 id="login-modal-title">Вход в кабинет</h1>
-            <p className="login-card-caption">Вход для команды Совета Первых местного отделения города Екатеринбург</p>
+            <p className="login-card-caption">Для председателей и команды Совета</p>
 
             <form ref={formRef} onSubmit={handleSubmit} className="login-form" autoComplete="on" name="platform-login">
           <div>
@@ -161,7 +160,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               required
               disabled={isSubmitting}
               maxLength={80}
-              autoFocus
+              autoFocus={window.matchMedia('(pointer: fine)').matches}
               defaultValue={login}
               onChange={(e) => setLogin(e.target.value)}
               placeholder="Введите логин"
@@ -239,8 +238,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             </form>
 
             <div className="login-help">
-              <span className="login-help-dot" />
-              <p>Доступ выдаёт администратор платформы.</p>
+              <p>Логин и пароль выдаёт администратор.</p>
             </div>
           </div>
         </main>

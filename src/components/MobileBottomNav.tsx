@@ -21,10 +21,10 @@ export function MobileBottomNav({ view, signedIn, onHome, onIdeas, onStart, onTr
   const items = [
     { label: 'Главная', icon: House, action: onHome, active: view === 'home' },
     { label: 'Идеи', icon: LayoutGrid, action: onIdeas, active: view === 'initiatives' || view === 'initiative' },
-    { label: 'Предложить', icon: Plus, action: onStart, active: false, create: true },
+    { label: 'Создать', icon: Plus, action: onStart, active: false, create: true },
     { label: 'Заявка', icon: TicketCheck, action: onTrack, active: view === 'track' || view === 'success' },
     { label: 'Кабинет', icon: UserRound, action: onCabinet, active: view === 'cabinet' },
   ];
   const visible = !editing && (view !== 'home' || hasScrolled);
-  return <nav className="mobile-bottom-nav" data-visible={visible} data-editing={editing} aria-hidden={!visible} inert={!visible} aria-label="Основная навигация">{items.map((item, index) => <button style={{ '--nav-index': index } as CSSProperties} key={item.label} type="button" onClick={item.action} aria-current={item.active ? 'page' : undefined} className={item.create ? 'mobile-nav-create' : ''} aria-label={item.label === 'Кабинет' && !signedIn ? 'Войти в кабинет' : item.label}><span><item.icon size={21} strokeWidth={1.8} /></span><span>{item.label}</span></button>)}</nav>;
+  return <nav className="mobile-bottom-nav" data-visible={visible} data-editing={editing} aria-hidden={!visible} inert={!visible} aria-label="Основная навигация">{items.map((item, index) => <button style={{ '--nav-index': index } as CSSProperties} key={item.label} type="button" onClick={item.action} aria-current={item.active ? 'page' : undefined} className={item.create ? 'mobile-nav-create' : ''} aria-label={item.create ? 'Создать инициативу' : item.label === 'Кабинет' && !signedIn ? 'Войти в кабинет' : item.label}><span><item.icon size={21} strokeWidth={1.8} /></span><span>{item.label}</span></button>)}</nav>;
 }

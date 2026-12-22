@@ -2,13 +2,13 @@ import { directionEntries } from '../utils/participantDirections.ts';
 import { directionLabel, INITIATIVE_DIRECTIONS, type InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { useLiveRefresh } from '../utils/useLiveRefresh.ts';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Download, RefreshCw, Send, ShieldCheck } from 'lucide-react';
+import { Download, RefreshCw, Send, ShieldCheck } from 'lucide-react';
 import { platformRequest } from '../utils/platformApi.ts';
 import { APPLICATION_STATUS_LABELS, downloadReceipt, forgetReceipt, rememberReceipt, type ApplicationReceipt, type TrackedApplication } from '../utils/applicationJourney.ts';
 
-interface Props { receipt: ApplicationReceipt | null; onGoHome: () => void; onClearReceipt: () => void }
+interface Props { receipt: ApplicationReceipt | null; onClearReceipt: () => void }
 
-export function ApplicationTrackingView({ receipt, onGoHome, onClearReceipt }: Props) {
+export function ApplicationTrackingView({ receipt, onClearReceipt }: Props) {
   const [code, setCode] = useState(receipt?.code || '');
   const [application, setApplication] = useState<TrackedApplication | null>(null);
   const [activeCode, setActiveCode] = useState('');
@@ -68,16 +68,15 @@ export function ApplicationTrackingView({ receipt, onGoHome, onClearReceipt }: P
   }
 
   return <main className="journey-page">
-    <div className="journey-heading"><button type="button" className="journey-back" onClick={onGoHome}><ArrowLeft size={16} /> На главную</button><span className="section-eyebrow">ТВОЯ ИДЕЯ В ДВИЖЕНИИ</span><h1>Моя заявка</h1><p>Проверь решение Совета и отправь доработку, если она нужна.</p></div>
+    <div className="journey-heading"><h1>Моя заявка</h1></div>
     <section className="journey-card" aria-labelledby="tracking-code-title">
-      <h2 id="tracking-code-title"><ShieldCheck size={20} /> <span className="desktop-copy">Проверить по личному коду</span><span className="mobile-copy">Личный код</span></h2>
+      <h2 id="tracking-code-title"><ShieldCheck size={20} /> <label htmlFor="tracking-code">Личный код</label></h2>
       <form onSubmit={(event) => { event.preventDefault(); void load(); }} className="journey-code-form">
-        <label htmlFor="tracking-code">Код из подтверждения заявки</label>
-        <textarea id="tracking-code" required minLength={64} maxLength={64} rows={2} autoComplete="off" autoCapitalize="none" spellCheck={false} value={code} disabled={busy} onChange={(event) => { setCode(event.target.value.replace(/\s/g, '')); setApplication(null); setConfirmWithdraw(false); }} className="pervik-input journey-code" placeholder="Вставь личный код из сохранённого файла" aria-describedby="tracking-code-hint" />
-        <p id="tracking-code-hint" className="journey-hint"><span className="desktop-copy">Код открывает текст и управление заявкой. Храни его у себя. Телефон и почта для проверки не требуются.</span><span className="mobile-copy">Код даёт доступ к заявке. Не передавай его другим.</span></p>
-        <div className="journey-actions"><button type="submit" disabled={busy} className="home-primary"><RefreshCw size={16} />{busy ? 'Загружаем…' : 'Проверить статус'}</button><button type="button" disabled={busy} className="journey-secondary" onClick={() => { forgetReceipt(); onClearReceipt(); setCode(''); setActiveCode(''); setApplication(null); setDescription(''); setError(''); setNotice(''); }}><span className="desktop-copy">Очистить на этом устройстве</span><span className="mobile-copy">Очистить код</span></button></div>
+        <textarea id="tracking-code" required minLength={64} maxLength={64} rows={2} autoComplete="off" autoCapitalize="none" spellCheck={false} value={code} disabled={busy} onChange={(event) => { setCode(event.target.value.replace(/\s/g, '')); setApplication(null); setConfirmWithdraw(false); }} className="pervik-input journey-code" placeholder="Вставь код из подтверждения" aria-describedby="tracking-code-hint" />
+        <p id="tracking-code-hint" className="journey-hint">Код даёт доступ к заявке. Не передавай его другим.</p>
+        <div className="journey-actions"><button type="submit" disabled={busy} className="home-primary"><RefreshCw size={16} />{busy ? 'Загружаем…' : 'Проверить статус'}</button>{(code || receipt) && <button type="button" disabled={busy} className="journey-secondary" onClick={() => { forgetReceipt(); onClearReceipt(); setCode(''); setActiveCode(''); setApplication(null); setDescription(''); setError(''); setNotice(''); }}>Очистить код</button>}</div>
       </form>
-      {!application && <details className="tracking-help"><summary>Не получается найти заявку?</summary><p className="journey-hint">Если код потерян или заявка отправлена до появления этой функции, напиши в <a href="https://vk.ru/mypervie96_ekb" target="_blank" rel="noreferrer">сообщество Совета</a>. Старые заявки остаются у команды.</p></details>}
+      {!application && <details className="tracking-help"><summary>Не получается найти заявку?</summary><p className="journey-hint">Если кода нет, напиши в <a href="https://vk.ru/mypervie96_ekb" target="_blank" rel="noreferrer">сообщество Совета</a>.</p></details>}
     </section>
     {trackingIssue && <p role="status" className="journey-notice">{trackingIssue}</p>}
     {error && <p role="alert" className="inline-error">{error}</p>}
@@ -89,7 +88,7 @@ export function ApplicationTrackingView({ receipt, onGoHome, onClearReceipt }: P
         <h2 id="application-status-title">{application.isInitiative ? 'Твоя инициатива' : application.category === 'Хочу быть активистом' ? 'Твоя анкета активиста' : 'Твой отклик'}</h2>
         <p className="journey-hint">{application.category} · {application.isInitiative ? directionLabel(application) : directionEntries(application, 'activist').map(item => item.label).join(' · ')}</p>
         <p className="journey-description">{application.description}</p>
-        {application.status === 'accepted' && <p className="journey-notice">{application.isInitiative ? 'Инициатива опубликована в каталоге. Одобрение — первый шаг: сроки и поддержку команда согласует отдельно.' : 'Заявка передана команде Совета. Дальнейшее участие согласуют по указанным тобой контактам.'}</p>}
+        {application.status === 'accepted' && <p className="journey-notice">{application.isInitiative ? 'Идея опубликована. Сроки и поддержку согласуем отдельно.' : 'Команда свяжется с тобой по указанным контактам.'}</p>}
         <button type="button" className="journey-secondary" onClick={() => downloadReceipt({ id: application.id, code: activeCode })}><Download size={16} /> Скачать подтверждение</button>
       </section>
       <section className="journey-card" aria-labelledby="application-history-title"><h2 id="application-history-title">История заявки</h2><ol className="journey-timeline">{application.history.length ? application.history.map((event) => <li key={event.id}><span className="journey-timeline-dot" /><div><strong>{APPLICATION_STATUS_LABELS[event.status]}</strong><p>{event.message}</p><small>{event.actor === 'participant' ? 'Участник' : event.actor === 'organizer' ? 'Ответственный за реализацию' : 'Команда Совета'} · <time dateTime={event.at}>{new Date(event.at).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' })}</time></small></div></li>) : <li>Заявка поступила до запуска истории решений. Текущий статус указан выше.</li>}</ol></section>

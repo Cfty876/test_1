@@ -32,10 +32,6 @@
 .platform-shell .recovery-actions a:not(.recovery-primary):hover { background: #f0f0ed; }
 .platform-shell .recovery-actions a:focus-visible { outline: 3px solid #9e0020; outline-offset: 4px; }
 @media(max-width:700px) {
-  .platform-shell .platform-home .home-actions .home-participation-action,
-  .platform-shell .home-menu-actions .home-participation-action { display: flex !important; width: 100%; min-height: 56px; height: auto; justify-content: space-between; gap: 12px; margin: 0; padding: 16px 18px; border: 1px solid #df002b; border-radius: 12px; background: #df002b; color: #fff; font: 700 13px/1.4 var(--font-display); text-align: left; box-shadow: none; transform: none; }
-  .platform-shell .platform-home .home-actions .home-participation-action:hover { background: #bc0025; border-color: #bc0025; }
-  .platform-shell .home-actions .home-participation-action svg { width: 18px; height: 18px; flex-shrink: 0; }
   .platform-shell .recovery-page { width: calc(100% - 32px); min-height: auto; grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
   .platform-shell .recovery-code { min-height: 230px; max-height: none; gap: 16px; border-radius: 20px; font-size: 112px; }
   .platform-shell .recovery-code span { font-size: 14px; }
@@ -46,5 +42,4 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .platform-shell .platform-toast { animation: none; }
-  .platform-shell :is(.field-feedback,.home-participation-action,.recovery-actions a) { animation: none; transition: none; }
 }

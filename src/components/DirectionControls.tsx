@@ -5,8 +5,8 @@ export function DirectionPicker({ kind, selected, onChange, error = false }: { k
   const id = useId();
   const multiple = kind === 'activist';
   return <fieldset className="direction-picker" data-direction-picker={kind} aria-describedby={`${id}-hint${error ? ` ${id}-error` : ''}`}>
-    <legend>{multiple ? 'В каких направлениях готов помогать?' : 'Направление инициативы'} <span aria-hidden="true">*</span></legend>
-    <p id={`${id}-hint`} className="direction-picker-hint">{multiple ? 'Можно выбрать несколько направлений.' : 'Выбери одну тему проекта.'}</p>
+    <legend>{multiple ? 'Чем хочешь помочь?' : 'Тема идеи'} <span aria-hidden="true">*</span></legend>
+    <p id={`${id}-hint`} className="direction-picker-hint">{multiple ? 'Выбери одно или несколько направлений.' : 'Выбери одно направление.'}</p>
     <div className="direction-picker-options">{directionOptions(kind).map(option => <label key={option.id} className={selected.includes(option.id) ? 'direction-option is-selected' : 'direction-option'}>
       <input type={multiple ? 'checkbox' : 'radio'} name={`${id}-direction`} value={option.id} checked={selected.includes(option.id)} required={!multiple} aria-invalid={error || undefined} aria-describedby={`${id}-${option.id}-description${error ? ` ${id}-error` : ''}`} onChange={event => onChange(multiple ? event.target.checked ? [...selected, option.id] : selected.filter(value => value !== option.id) : [option.id])} />
       <span className="direction-option-copy"><span className="direction-option-heading">{option.label}</span><span className="direction-option-description" id={`${id}-${option.id}-description`}>{option.description}</span></span>
@@ -28,7 +28,7 @@ export function DirectionFilter({ kind, value, onChange, counts, total, compactO
   return <div className={`direction-filter-group${compactOnMobile ? ' direction-filter-compact' : ''}`} role="group" aria-label={label}>
     {compactOnMobile && <button type="button" className="direction-filter-toggle" aria-expanded={expanded} aria-controls={`${id}-options`} onClick={() => setExpanded(open => !open)}><span>{selectedLabel}</span><span>{expanded ? 'Свернуть' : 'Изменить'}</span></button>}
     <div id={`${id}-options`} className={`direction-filter-content${expanded ? ' is-expanded' : ''}`}>
-    <div className="direction-filter-heading"><strong>{label}</strong><span>{kind === 'activist' ? 'У человека может быть несколько направлений' : 'Выберите тему проекта'}</span></div>
+    <div className="direction-filter-heading"><strong>{label}</strong></div>
     <div className="direction-filter-options"><button type="button" aria-pressed={value === 'Все'} onClick={() => onChange('Все')}>Все <span>{total}</span></button>{options.map(item => <button type="button" key={item.id} aria-pressed={value === item.id} onClick={() => onChange(item.id)}>{item.label}<span>{counts.get(item.id) || 0}</span></button>)}</div>
     </div>
   </div>;

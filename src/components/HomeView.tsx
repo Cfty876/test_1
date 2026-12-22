@@ -2,7 +2,7 @@ import type { InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { COUNCIL_NAME } from '../utils/brand.ts';
 import { INITIATIVE_DIRECTIONS } from '../utils/initiativeDirections.ts';
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Globe2, Mail, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import type { HelpArea } from './ApplicationFormView.tsx';
 import { type PublicInitiative } from '../utils/publicInitiatives.ts';
 import type { FeaturedInitiative } from '../utils/homepage.ts';
@@ -30,46 +30,44 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
     <main className="platform-home-main">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-copy">
-          <h1 id="home-title">
-            <span className="home-title-line">Начни</span>
-            <span className="home-title-line">перемены</span>
-            <span className="home-title-line home-title-accent">в своём городе</span>
-          </h1>
-          <p className="home-lede">
-            <span className="desktop-copy">Предлагай инициативы или стань активистом: вместе меняем Екатеринбург.</span><span className="mobile-copy">Твоя идея. Твоя помощь. Наш город.</span>
-          </p>
-          <div className="home-actions">
-            <a href="/?view=form&kind=initiative" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onGoToForm(); }} className="home-primary home-participation-action">Предложить инициативу <ArrowRight size={17} /></a>
-            <a href="/?view=form&kind=activist" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onActivist(); }} className="home-login home-participation-action">Стать активистом <ArrowRight size={17} /></a>
-          </div>
+          <h1 id="home-title">Начни перемены <span>в своём городе</span></h1>
+          <p>Предложи идею для Екатеринбурга или присоединись к команде.</p>
+        </div>
+        <div className="home-actions">
+          <a href="/?view=form&kind=initiative" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onGoToForm(); }} className="home-participation-action">Предложить идею <ArrowRight size={19} /></a>
+          <a href="/?view=form&kind=activist" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onActivist(); }} className="home-participation-action">Стать активистом <ArrowRight size={19} /></a>
+          <button type="button" className="home-track-link" onClick={onTrack}>Проверить заявку <ArrowUpRight size={16} /></button>
         </div>
 
         <div className="home-art">
           <img
             src="/brand/landing-1920.jpg"
             srcSet="/brand/landing-1280.jpg 1280w, /brand/landing-1920.jpg 1920w"
-            sizes="(max-width: 760px) 175vw, 100vw"
+            sizes="(max-width: 700px) 152vw, (min-width: 1400px) 1400px, 100vw"
             width="1920" height="1080" alt="Первые" fetchPriority="high"
           />
         </div>
       </section>
 
       <HowItWorks onStart={() => onGoToForm()} />
-      <div className="home-track-link"><span>Уже отправил заявку?</span><button type="button" onClick={onTrack}><span className="desktop-copy">Проверить статус и ответ команды</span><span className="mobile-copy">Проверить статус</span> <ArrowUpRight size={16} /></button></div>
       <HelpWanted initiatives={featuredInitiatives} loadError={featuredLoadError} onDetails={onOpenInitiative} onLike={onLike} likedIds={likedIds} likingId={likingId} onCatalog={onCatalog} />
 
       <section id="directions" tabIndex={-1} className="areas-section home-nav-target" aria-labelledby="areas-heading">
         <div className="areas-heading-row">
           <div>
-            <h2 id="areas-heading">Направления инициатив</h2><p>Выбери тему проекта. В анкете активиста отдельно укажи, чем готов помогать.</p>
+            <h2 id="areas-heading">Направления</h2>
           </div>
         </div>
         <div className="area-grid">
-          {INITIATIVE_DIRECTIONS.map((area, index) => (
+          {INITIATIVE_DIRECTIONS.map(area => (
             <button type="button" key={area.id} onClick={() => onDirection(area.id)} className="area-card">
-              <span className="area-number">{String(index + 1).padStart(2, '0')}</span>
-              <span className="area-arrow"><ArrowUpRight size={17} /></span>
-              <span className="area-title">{area.label}</span>
+              <img
+                src={`/illustrations/directions/${area.id}-960.webp`}
+                srcSet={`/illustrations/directions/${area.id}-384.webp 384w, /illustrations/directions/${area.id}-960.webp 960w`}
+                sizes="auto, (max-width: 1030px) 46vw, (max-width: 1300px) 22vw, 282px"
+                alt="" width={960} height={640} loading="lazy" decoding="async"
+              />
+              <span className="area-title">{area.label}<ArrowUpRight size={18} aria-hidden="true" /></span>
               <span className="area-description">{area.description}</span>
             </button>
           ))}
@@ -77,10 +75,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
       </section>
 
       <section id="questions" tabIndex={-1} className="home-faq home-nav-target" aria-labelledby="home-faq-title"><div><h2 id="home-faq-title">Вопросы и ответы</h2></div><div className="home-faq-list">
-        <details><summary>Нужно ли регистрироваться, чтобы предложить идею?</summary><p>Для инициативы и анкеты активиста аккаунт не нужен. Сохрани код заявки, чтобы проверить ответ, внести изменения или отозвать её.</p></details>
-        <details><summary>Что происходит после отправки?</summary><p>Команда рассмотрит заявку. Решение и комментарии появятся в её истории.</p><button type="button" onClick={onTrack}>Проверить мою заявку <ArrowUpRight size={14} /></button></details>
-        <details><summary>Одобрение означает, что проект уже получил поддержку?</summary><p>После одобрения инициатива появится в каталоге. Анкета активиста попадёт в закрытую базу команды. Команду, сроки, площадку и ресурсы согласуют отдельно.</p></details>
-        <details><summary>Кто увидит мои данные?</summary><p>В каталоге видны имя автора и описание. Телефон и почта доступны только команде. Не указывай личные контакты в описании.</p></details>
+        <details><summary>Нужен ли аккаунт?</summary><p>Нет. Сохрани код заявки, чтобы узнать решение, исправить или отозвать заявку.</p></details>
+        <details><summary>Где узнать решение?</summary><p>Введи код заявки, чтобы увидеть ответ команды.</p><button type="button" onClick={onTrack}>Проверить заявку <ArrowUpRight size={14} /></button></details>
+        <details><summary>Что даёт одобрение?</summary><p>Идея попадёт в каталог, а анкета активиста — в закрытую базу. Сроки и ресурсы проекта согласуем отдельно.</p></details>
+        <details><summary>Кто увидит мои данные?</summary><p>В каталоге видны имя автора и описание. Контакты доступны только команде, поэтому не добавляй их в описание.</p></details>
       </div></section>
 
       <footer id="contacts" tabIndex={-1} className="home-footer home-nav-target" aria-label="Информация о Движении Первых и контакты">
@@ -93,9 +91,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
                 <span>Движение Первых · Свердловская область</span>
               </div>
             </div>
-            <p>Инициативы и активисты Совета Первых местного отделения города Екатеринбург.</p>
             <a className="footer-official-link" href="https://будьвдвижении.рф" target="_blank" rel="noreferrer">
-              <Globe2 size={16} /> Официальный сайт Движения Первых <ArrowUpRight size={14} />
+              Сайт Движения Первых <ArrowUpRight size={14} />
             </a>
           </section>
 
@@ -124,7 +121,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
 
         <div className="footer-bottom">
           <a href="/documents/2026-11-01/index.html" target="_blank" rel="noopener noreferrer">Документы · тестовая редакция</a>
-          <span>{COUNCIL_NAME}</span>
           <span><a href="https://xn--90acagbhgpca7c8c7f.xn--p1ai/regional-offices/regionalnoe-otdelenie-sverdlovskoy-oblasti_41/" target="_blank" rel="noreferrer">Об отделении</a></span>
           <button type="button" onClick={onOpenLogin}>Для команды <ArrowUpRight size={14} /></button>
           <button type="button" onClick={onTrack}>Моя заявка <ArrowUpRight size={14} /></button>

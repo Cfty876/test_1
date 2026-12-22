@@ -1,8 +1,8 @@
 export const INITIATIVE_DIRECTIONS = [
-  { id: 'education', label: 'Развитие', description: 'Образование, наука, технологии и выбор профессии', hint: 'От клуба робототехники до школы наставников', area: 'IT' },
-  { id: 'culture', label: 'Творчество', description: 'Культура, искусство, медиа, дизайн и история города', hint: 'От подкаста о городе до театрального фестиваля', area: 'Мероприятия' },
-  { id: 'sport', label: 'Активность', description: 'Спорт, здоровье, туризм, игры и командные события', hint: 'От дворового турнира до похода с командой', area: 'Мероприятия' },
-  { id: 'volunteering', label: 'Забота', description: 'Волонтёрство, экология, помощь людям и животным, благоустройство', hint: 'От помощи приюту до озеленения двора', area: 'Волонтёрство' },
+  { id: 'education', label: 'Развитие', description: 'Учёба, наука и технологии', hint: 'От клуба робототехники до школы наставников', area: 'IT' },
+  { id: 'culture', label: 'Творчество', description: 'Искусство, медиа и культура', hint: 'От подкаста о городе до театрального фестиваля', area: 'Мероприятия' },
+  { id: 'sport', label: 'Активность', description: 'Спорт, игры и туризм', hint: 'От дворового турнира до похода с командой', area: 'Мероприятия' },
+  { id: 'volunteering', label: 'Забота', description: 'Люди, животные и природа', hint: 'От помощи приюту до озеленения двора', area: 'Волонтёрство' },
 ] as const;
 export type InitiativeDirection = typeof INITIATIVE_DIRECTIONS[number]['id'];
 export function isInitiativeDirection(value: unknown): value is InitiativeDirection { return INITIATIVE_DIRECTIONS.some(item => item.id === value); }

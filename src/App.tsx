@@ -58,7 +58,6 @@ export default function App() {
   const [receipt, setReceipt] = useState<ApplicationReceipt | null>(readReceipt);
   const [currentUser, setCurrentUser] = useState<UserSession | null>(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [initialDirection, setInitialDirection] = useState<InitiativeDirection>(() => { const value = new URLSearchParams(location.search).get('direction'); return isInitiativeDirection(value) ? value : 'education'; });
   const [initialHelpArea, setInitialHelpArea] = useState<HelpArea>('Мероприятия');
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
@@ -255,7 +254,6 @@ export default function App() {
   };
 
   const handleGoToForm = (area?: HelpArea, initiative?: PublicInitiative, implementation?: PublicImplementation, kind?: 'initiative' | 'activist') => {
-    setInitialDirection('education');
     setInitialHelpArea(area ?? 'Мероприятия');
     navigate('form', initiative?.id, implementation?.id, kind || (area ? 'activist' : 'initiative'));
   };
@@ -404,7 +402,7 @@ export default function App() {
       {currentView === 'not-found' && <NotFoundView />}
       {/* Screen 1: Home */}
       {currentView === 'home' && (
-        <HomeView onDirection={direction => { handleGoToForm(); setInitialDirection(direction); const url = new URL(location.href); url.searchParams.set('direction', direction); history.replaceState(history.state, '', url); }} onOpenInitiative={openInitiative} onCatalog={openIdeas} likedIds={likedIds} likingId={likingId} onLike={handleLike} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onActivist={() => handleGoToForm(undefined, undefined, undefined, 'activist')} onGoToForm={handleGoToForm} onOpenLogin={handleOpenLogin} featuredInitiatives={featuredInitiatives} featuredLoadError={featuredLoadError} />
+        <HomeView onDirection={direction => { handleGoToForm(); const url = new URL(location.href); url.searchParams.set('direction', direction); history.replaceState(history.state, '', url); }} onOpenInitiative={openInitiative} onCatalog={openIdeas} likedIds={likedIds} likingId={likingId} onLike={handleLike} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onActivist={() => handleGoToForm(undefined, undefined, undefined, 'activist')} onGoToForm={handleGoToForm} onOpenLogin={handleOpenLogin} featuredInitiatives={featuredInitiatives} featuredLoadError={featuredLoadError} />
       )}
 
       {currentView === 'initiatives' && <InitiativeCatalog initiatives={publishedInitiatives} loading={publicLoading} loadError={publicLoadError} onRetry={() => setPublicRevision(value => value + 1)} likedIds={likedIds} likingId={likingId} onLike={handleLike} onOpen={openInitiative} onStart={() => handleGoToForm()} onHome={handleGoHome} />}
@@ -416,10 +414,8 @@ export default function App() {
         <ApplicationFormView
           key={`${new URLSearchParams(location.search).get('kind')}:${resolvedSupport?.id || 'general'}:${resolvedImplementation?.id || 'general'}:${new URLSearchParams(location.search).get('direction') || ''}`}
           mode={new URLSearchParams(location.search).get('kind') === 'activist' ? 'activist' : 'initiative'}
-          onGoHome={backFromForm}
-          backLabel={resolvedSupport ? 'К инициативе' : 'На главную'}
           onSubmitSuccess={handleFormSubmitSuccess}
-          initialDirection={(() => { const value = new URLSearchParams(location.search).get('direction'); return isInitiativeDirection(value) ? value : initialDirection; })()}
+          initialDirection={(() => { const value = new URLSearchParams(location.search).get('direction'); return isInitiativeDirection(value) ? value : undefined; })()}
           initialHelpArea={resolvedSupport?.area || initialHelpArea}
           initialInitiative={resolvedSupport}
           initialImplementation={resolvedImplementation}
@@ -431,7 +427,7 @@ export default function App() {
         <SuccessView kind={submittedKind} receipt={receipt} onTrack={() => navigate('track')} onGoHome={handleGoHome} />
       )}
 
-      {currentView === 'track' && <ApplicationTrackingView receipt={receipt} onGoHome={handleGoHome} onClearReceipt={() => setReceipt(null)} />}
+      {currentView === 'track' && <ApplicationTrackingView receipt={receipt} onClearReceipt={() => setReceipt(null)} />}
 
       {/* Screen 4: Personal Cabinet (Dynamic by role: admin, chairman) */}
       {currentView === 'cabinet' && currentUser && dashboardStatus !== 'ready' && <main className="cabinet-load-state" aria-live="polite"><h1>{dashboardStatus === 'loading' ? 'Загружаем кабинет…' : 'Не удалось загрузить кабинет'}</h1>{dashboardStatus === 'error' && <><p>Проверьте соединение и попробуйте ещё раз.</p><button type="button" className="home-primary" onClick={() => setDashboardRevision((value) => value + 1)}>Повторить загрузку</button></>}</main>}
@@ -464,7 +460,7 @@ export default function App() {
 
       </AsyncScreen>
 
-      {mobileNavigation && currentView !== 'cabinet' && <MobileBottomNav view={currentView} signedIn={Boolean(currentUser)} onHome={() => { handleGoHome(); window.dispatchEvent(new Event('pervik:home-top')); window.scrollTo({ top: 0, behavior: 'instant' }); }} onIdeas={openIdeas} onStart={() => handleGoToForm()} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onCabinet={handleOpenLogin} />}
+      {mobileNavigation && currentView !== 'cabinet' && <MobileBottomNav view={currentView} signedIn={Boolean(currentUser)} onHome={() => { handleGoHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }} onIdeas={openIdeas} onStart={() => handleGoToForm()} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onCabinet={handleOpenLogin} />}
 
       {/* Login Modal */}
       <LoginModal

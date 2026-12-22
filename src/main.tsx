@@ -15,6 +15,7 @@ import './council-workspace.css';
 import './maintenance.css';
 import './journey.css';
 import './directions.css';
+import './city.css';
 
 createRoot(document.getElementById('root')!).render(<SiteAccessGate><MobileAppProvider><App /></MobileAppProvider></SiteAccessGate>);
 registerServiceWorker();

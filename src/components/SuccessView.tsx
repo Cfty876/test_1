@@ -20,14 +20,14 @@ export const SuccessView: React.FC<SuccessViewProps> = ({ onGoHome, onTrack, rec
 
         {/* Title */}
         <h2 className="text-[24px] font-bold text-[#0F1115] tracking-tight mb-2">
-          {receipt ? kind === 'activist' ? 'Анкета активиста отправлена' : kind === 'initiative' ? 'Инициатива отправлена' : 'Отклик отправлен' : 'Твоя заявка'}
+          {receipt ? kind === 'activist' ? 'Анкета отправлена' : kind === 'initiative' ? 'Идея отправлена' : 'Отклик отправлен' : 'Твоя заявка'}
         </h2>
 
         {/* Text */}
         <p className="text-[15px] text-[#6B7280] leading-relaxed mb-7 max-w-[340px]">
-          {receipt ? 'Сохрани личный код: по нему можно узнать решение Совета и отправить доработку.' : 'Проверить ранее отправленную заявку можно по личному коду из подтверждения.'}
+          {receipt ? 'Сохрани код, чтобы узнать решение или доработать заявку.' : 'Для проверки нужен код из подтверждения.'}
         </p>
-        {receipt && <div className="receipt-panel"><label htmlFor="receipt-code">Твой личный код</label><textarea id="receipt-code" readOnly rows={3} value={receipt.code} className="pervik-input journey-code" onFocus={(event) => event.target.select()} /><p>Не публикуй код. Он открывает управление заявкой и сохраняется в текущей вкладке. Скачай подтверждение, чтобы вернуться с другого устройства.</p><button type="button" className="journey-secondary" onClick={() => downloadReceipt(receipt)}>Скачать код и подтверждение</button></div>}
+        {receipt && <div className="receipt-panel"><label htmlFor="receipt-code">Твой личный код</label><textarea id="receipt-code" readOnly rows={3} value={receipt.code} className="pervik-input journey-code" onFocus={(event) => event.target.select()} /><p>Код хранится в этой вкладке. Не передавай его другим.</p><button type="button" className="journey-secondary" onClick={() => downloadReceipt(receipt)}>Скачать подтверждение</button></div>}
         <button type="button" className="home-primary mb-4" onClick={onTrack}>Проверить статус</button>
 
         {/* Secondary button */}

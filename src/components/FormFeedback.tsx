@@ -8,6 +8,7 @@ let nextId = 0;
 
 function messageFor(field: Control): string {
   const validity = field.validity;
+  if (validity.valueMissing && field instanceof HTMLInputElement && field.type === 'radio') return 'Выбери одно направление.';
   if (validity.valueMissing) return field instanceof HTMLInputElement && field.type === 'checkbox' ? 'Поставь галочку, чтобы продолжить.' : field instanceof HTMLSelectElement ? 'Выбери один из вариантов.' : 'Заполни это поле.';
   if (validity.typeMismatch && field instanceof HTMLInputElement && field.type === 'email') return 'Проверь почту: например, name@example.com.';
   if (validity.typeMismatch && field instanceof HTMLInputElement && field.type === 'url') return 'Вставь полную ссылку, начиная с https://.';
@@ -43,13 +44,16 @@ export function FormFeedback() {
       const field = event.target;
       if (!isControl(field)) return;
       event.preventDefault();
+      const choices = field.closest('[data-direction-picker=initiative]');
+      // Browsers report every required radio. Show one message below the group.
+      if (choices && field !== choices.querySelector('input')) return;
       let record = records.get(field);
       if (!record) {
         const host = document.createElement('div');
         const id = `field-feedback-${++nextId}`;
         host.id = id; host.className = 'field-feedback-host';
         // Checkboxes and the profile's inputs are wrapped in labels; password toggles share a wrapper.
-        const anchor = field.closest('label') || (field instanceof HTMLInputElement && field.autocomplete === 'current-password' && field.parentElement?.querySelector('button') ? field.parentElement : field);
+        const anchor = choices || field.closest('label') || (field instanceof HTMLInputElement && field.autocomplete === 'current-password' && field.parentElement?.querySelector('button') ? field.parentElement : field);
         anchor.insertAdjacentElement('afterend', host);
         record = { control: field, host, id, previousInvalid: field.getAttribute('aria-invalid'), message: '' };
         records.set(field, record);
@@ -72,6 +76,8 @@ export function FormFeedback() {
       if (!isControl(field)) return;
       // React handlers may normalize a phone or clear custom validity in the same event.
       queueMicrotask(() => {
+        const firstChoice = field.closest('[data-direction-picker=initiative]')?.querySelector('input');
+        if (firstChoice && firstChoice.validity.valid && records.has(firstChoice)) { remove(firstChoice); publish(); }
         const record = records.get(field);
         if (!record) return;
         if (field.validity.valid) remove(field); else record.message = messageFor(field);

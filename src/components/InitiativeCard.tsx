@@ -21,7 +21,7 @@ export function InitiativeCard({ initiative, onOpen, liked, liking, onLike, edit
     },
   };
   return <article className={`idea-card${editorial ? ' idea-card-editorial' : ''}`}>
-    {editorial && <a {...linkProps} className="idea-cover-link" aria-label={`Открыть инициативу «${initiative.title}»`} tabIndex={-1}><InitiativeArt initiative={initiative} /><span><ArrowUpRight size={21} /></span></a>}
+    <a {...linkProps} className="idea-cover-link" aria-label={`Открыть инициативу «${initiative.title}»`} tabIndex={-1}><InitiativeArt initiative={initiative} /></a>
     <div className="idea-card-body">
       <div className="idea-card-meta"><span className="idea-category">{directionLabel(initiative)}</span><button type="button" className="idea-heart" aria-label={`Нравится инициатива «${initiative.title}»`} aria-pressed={liked} disabled={liking} onClick={() => void onLike(initiative.id)}><Heart size={18} fill={liked ? 'currentColor' : 'none'} /><span>{initiative.likeCount || 0}</span></button></div>
       <h3><a {...linkProps}>{initiative.title}</a></h3>

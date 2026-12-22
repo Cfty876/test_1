@@ -33,7 +33,7 @@ export function ApplicationInbox({ applications, processing, onReview, implement
   const [expandedId, setExpandedId] = useState('');
   const [requestedPage, setRequestedPage] = useState(1); const [selectedId, setSelectedId] = useState(initialOpenedId);
   const [review, setReview] = useState<{ application: ApplicationItem; status: Decision } | null>(null);
-  const [coverId, setCoverId] = useState('community');
+  const [coverId, setCoverId] = useState('festival');
   const [direction, setDirection] = useState<InitiativeDirection | ''>('');
   const [reason, setReason] = useState(''); const [error, setError] = useState(''); const [saving, setSaving] = useState(false);
   const implementationById = useMemo(() => {
