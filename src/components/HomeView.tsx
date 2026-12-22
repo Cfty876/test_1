@@ -44,7 +44,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
           </div>
         </div>
 
-        <div className="home-art" role="img" aria-label="Участники Движения Первых" />
+        <div className="home-art">
+          <img
+            src="/brand/landing-1920.jpg"
+            srcSet="/brand/landing-1280.jpg 1280w, /brand/landing-1920.jpg 1920w"
+            sizes="(max-width: 760px) 175vw, 100vw"
+            width="1920" height="1080" alt="Первые" fetchPriority="high"
+          />
+        </div>
       </section>
 
       <HowItWorks onStart={() => onGoToForm()} />
