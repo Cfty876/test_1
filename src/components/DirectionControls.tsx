@@ -6,7 +6,7 @@ export function DirectionPicker({ kind, selected, onChange, error = false }: { k
   const multiple = kind === 'activist';
   return <fieldset className="direction-picker" data-direction-picker={kind} aria-describedby={`${id}-hint${error ? ` ${id}-error` : ''}`}>
     <legend>{multiple ? 'В каких направлениях готов помогать?' : 'Направление инициативы'} <span aria-hidden="true">*</span></legend>
-    <p id={`${id}-hint`} className="direction-picker-hint">{multiple ? 'Можно выбрать несколько. Опыт не обязателен.' : 'Выбери одну тему проекта.'}</p>
+    <p id={`${id}-hint`} className="direction-picker-hint">{multiple ? 'Можно выбрать несколько направлений.' : 'Выбери одну тему проекта.'}</p>
     <div className="direction-picker-options">{directionOptions(kind).map(option => <label key={option.id} className={selected.includes(option.id) ? 'direction-option is-selected' : 'direction-option'}>
       <input type={multiple ? 'checkbox' : 'radio'} name={`${id}-direction`} value={option.id} checked={selected.includes(option.id)} required={!multiple} aria-invalid={error || undefined} aria-describedby={`${id}-${option.id}-description${error ? ` ${id}-error` : ''}`} onChange={event => onChange(multiple ? event.target.checked ? [...selected, option.id] : selected.filter(value => value !== option.id) : [option.id])} />
       <span className="direction-option-copy"><span className="direction-option-heading">{option.label}</span><span className="direction-option-description" id={`${id}-${option.id}-description`}>{option.description}</span></span>

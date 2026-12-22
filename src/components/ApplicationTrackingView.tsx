@@ -1,3 +1,4 @@
+import { directionEntries } from '../utils/participantDirections.ts';
 import { directionLabel, INITIATIVE_DIRECTIONS, type InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { useLiveRefresh } from '../utils/useLiveRefresh.ts';
 import { useEffect, useRef, useState } from 'react';
@@ -86,7 +87,7 @@ export function ApplicationTrackingView({ receipt, onGoHome, onClearReceipt }: P
       <section className="journey-card" aria-labelledby="application-status-title">
         <span className={`journey-badge status-${application.status}`}>{APPLICATION_STATUS_LABELS[application.status]}</span>
         <h2 id="application-status-title">{application.isInitiative ? 'Твоя инициатива' : application.category === 'Хочу быть активистом' ? 'Твоя анкета активиста' : 'Твой отклик'}</h2>
-        <p className="journey-hint">{application.category} · {application.isInitiative ? directionLabel(application) : application.helpAreas?.join(' · ') || application.area}</p>
+        <p className="journey-hint">{application.category} · {application.isInitiative ? directionLabel(application) : directionEntries(application, 'activist').map(item => item.label).join(' · ')}</p>
         <p className="journey-description">{application.description}</p>
         {application.status === 'accepted' && <p className="journey-notice">{application.isInitiative ? 'Инициатива опубликована в каталоге. Одобрение — первый шаг: сроки и поддержку команда согласует отдельно.' : 'Заявка передана команде Совета. Дальнейшее участие согласуют по указанным тобой контактам.'}</p>}
         <button type="button" className="journey-secondary" onClick={() => downloadReceipt({ id: application.id, code: activeCode })}><Download size={16} /> Скачать подтверждение</button>

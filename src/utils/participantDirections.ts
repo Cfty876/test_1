@@ -1,10 +1,10 @@
 import { INITIATIVE_DIRECTIONS } from './initiativeDirections.ts';
 
 export const ACTIVIST_DIRECTIONS = [
-  { id: 'Мероприятия', label: 'Мероприятия', description: 'Сцена, организация, ведение и логистика' },
-  { id: 'Медиа', label: 'Медиа', description: 'Фото, видео, тексты, соцсети и дизайн' },
-  { id: 'IT', label: 'IT', description: 'Разработка, боты, звук, свет и презентации' },
-  { id: 'Волонтёрство', label: 'Волонтёрство', description: 'Регистрация, навигация и помощь участникам' },
+  { id: 'IT', label: 'Технологии', description: 'Создавать сайты и ботов, работать с данными, настраивать звук и свет' },
+  { id: 'Медиа', label: 'Творчество', description: 'Снимать и монтировать видео, писать тексты, оформлять проекты, выступать на сцене' },
+  { id: 'Мероприятия', label: 'Организация', description: 'Собирать команду, придумывать программу, проводить встречи, игры и турниры' },
+  { id: 'Волонтёрство', label: 'Помощь', description: 'Быть наставником, помогать людям и животным, заботиться о природе и городе' },
 ] as const;
 export type DirectionKind = 'initiative' | 'activist';
 export interface DirectionOption { id: string; label: string; description: string }
@@ -32,6 +32,6 @@ export function countDirections(records: readonly DirectionRecord[], kind: Direc
   return counts;
 }
 export function directionSearchText(record: DirectionRecord, kind: DirectionKind): string {
-  return directionEntries(record, kind).map(item => `${item.label} ${item.description}`).join(' ');
+  return directionEntries(record, kind).map(item => `${item.label} ${item.id} ${item.description}`).join(' ');
 }
 export function normalizeDirectionSearch(value: string): string { return value.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim(); }

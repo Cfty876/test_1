@@ -1,3 +1,4 @@
+import { directionEntries } from '../utils/participantDirections.ts';
 import { directionLabel } from '../utils/initiativeDirections.ts';
 import { ArrowDownLeft, ArrowRight, BookOpen, Plus } from 'lucide-react';
 import type { ApplicationItem } from './DashboardView.tsx';
@@ -26,7 +27,7 @@ export function AdminOverview({ canManage, canOversee, applications, implementat
     <div className="admin-home-main"><AdminWorkQueue canOversee={canOversee} applications={applications} implementations={implementations} onApplications={onApplications} onProjects={onProjects} />
       <section className="admin-recent school-panel"><div className="admin-section-heading school-block-heading"><h2>Последние заявки</h2><button type="button" className="cabinet-text-link" onClick={() => onNavigate('applications')}>Все заявки <ArrowRight size={15} /></button></div>
         {recent.length ? recent.map(application => <button type="button" className="admin-recent-row" key={application.id} onClick={() => onOpenApplication(application)}>
-          <span className="admin-recent-copy"><span>{application.isInitiative ? 'Идея' : 'Участник'}{application.createdAt ? ` · ${new Date(application.createdAt).toLocaleDateString('ru-RU')}` : ''}</span><strong>{application.isInitiative ? initiativeById.get(application.id)?.title || application.description.split(/[.!?\n]/,1)[0] : application.name}</strong><span>{application.isInitiative ? `${application.name} · ${directionLabel(application)}` : (application.supportInitiativeTitle || application.helpAreas?.join(' · ') || application.area)}</span></span>
+          <span className="admin-recent-copy"><span>{application.isInitiative ? 'Идея' : 'Участник'}{application.createdAt ? ` · ${new Date(application.createdAt).toLocaleDateString('ru-RU')}` : ''}</span><strong>{application.isInitiative ? initiativeById.get(application.id)?.title || application.description.split(/[.!?\n]/,1)[0] : application.name}</strong><span>{application.isInitiative ? `${application.name} · ${directionLabel(application)}` : (application.supportInitiativeTitle || directionEntries(application, 'activist').map(item => item.label).join(' · '))}</span></span>
           <span className={`journey-badge status-${application.status}`}>{APPLICATION_STATUS_LABELS[application.status]}</span><ArrowRight size={16} aria-hidden="true" />
         </button>) : <p className="admin-quiet-state">Когда человек отправит идею или анкету, она появится здесь. Новые заявки ищите в разделе «Заявки».</p>}
       </section>
