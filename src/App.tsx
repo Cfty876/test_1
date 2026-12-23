@@ -460,7 +460,7 @@ export default function App() {
 
       </AsyncScreen>
 
-      {mobileNavigation && currentView !== 'cabinet' && <MobileBottomNav view={currentView} signedIn={Boolean(currentUser)} onHome={() => { handleGoHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }} onIdeas={openIdeas} onStart={() => handleGoToForm()} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onCabinet={handleOpenLogin} />}
+      {mobileNavigation && currentView !== 'cabinet' && <MobileBottomNav view={currentView} signedIn={Boolean(currentUser)} onHome={() => { handleGoHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }} onIdeas={openIdeas} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onCabinet={handleOpenLogin} />}
 
       {/* Login Modal */}
       <LoginModal

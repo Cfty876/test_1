@@ -5,9 +5,9 @@ import { ModalDialog } from './ModalDialog.tsx';
 import type { HelpArea } from '../utils/auth.ts';
 
 const LINKS = [
+  { id: 'directions', label: 'Направления' },
   { id: 'how-to-join', label: 'Как участвовать' },
   { id: 'need-team', label: 'Нужна команда' },
-  { id: 'directions', label: 'Направления' },
   { id: 'questions', label: 'Вопросы и ответы' },
   { id: 'contacts', label: 'Контакты' },
 ] as const;
@@ -95,7 +95,7 @@ export function HomeNavigation({ brand, signedIn, onLogin, onStart, onTrack, onH
     </button>
     <button type="button" className="home-nav-toggle" aria-label="Открыть меню" aria-haspopup="dialog"
       aria-expanded={open} aria-controls={open ? 'home-full-menu' : undefined} onClick={openMenu}>
-      <Menu size={18} aria-hidden="true" />
+      <Menu size={21} aria-hidden="true" />
     </button>
     {open && <ModalDialog labelledBy="home-menu-title" className={closing ? 'home-menu-dialog is-closing' : 'home-menu-dialog'} onClose={() => closeMenu()} busy={closing}>
       <div id="home-full-menu" className="home-menu-surface">
@@ -111,7 +111,7 @@ export function HomeNavigation({ brand, signedIn, onLogin, onStart, onTrack, onH
           {LINKS.map(({id, label}) => <a key={id} href={`/#${id}`} aria-current={activeId === id ? 'location' : undefined} onClick={event => navigate(event, id)}>{label}</a>)}
         </nav>
         <nav className="home-menu-actions" aria-label="Заявки">
-          <button type="button" onClick={() => closeMenu(() => onStart())}>Предложить идею</button>
+          <button type="button" onClick={() => closeMenu(() => onStart())}>Подать инициативу</button>
           <a href="/?view=form&kind=activist">Стать активистом</a>
           <button type="button" onClick={() => closeMenu(onTrack)}>Проверить заявку</button>
         </nav>

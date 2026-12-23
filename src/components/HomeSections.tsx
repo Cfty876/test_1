@@ -16,7 +16,7 @@ export function HowItWorks({ onStart }: { onStart: () => void }) {
       <div className="idea-process-index"><span>{String(index + 1).padStart(2, '0')}</span><step.icon size={22} strokeWidth={1.5} aria-hidden="true" /></div>
       <h3>{step.title}</h3><p>{step.text}</p>
     </li>)}</ol>
-    <a className="idea-process-start" href="/?view=form&kind=initiative" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onStart(); }}>Предложить идею <ArrowRight size={18} aria-hidden="true" /></a>
+    <a className="idea-process-start" href="/?view=form&kind=initiative" onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); onStart(); }}>Подать инициативу <ArrowRight size={18} aria-hidden="true" /></a>
   </section>;
 }
 
