@@ -302,30 +302,14 @@
 
 /* Shared presentation across home, catalog, forms and native dialogs. */
 .platform-shell, dialog { font-family: var(--font-text); }
-.home-primary, .login-submit { border-radius: var(--radius-control); box-shadow: none; }
+.home-primary { border-radius: var(--radius-control); box-shadow: none; }
 .home-primary { font-weight: 700; }
 .home-section-heading h2, .areas-heading-row h2, .home-faq h2 { font-size: clamp(27px,3vw,36px); font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
 .home-section-heading, .areas-heading-row { margin-bottom: 28px; }
 .idea-card-editorial .idea-card-bottom .idea-open { display: none; }
 .editorial-help .help-grid { gap: 28px; }
 .editorial-help .idea-art { max-height: 290px; }
-.login-screen-inner { min-height: 100dvh; background: #fafafa; padding: 8px 24px 32px; }
-.login-main { animation: none; }
-.login-card { padding: 30px 36px; border-radius: 18px; box-shadow: 0 8px 32px #00000005; }
-.login-card::before { display: none; }
-.login-card h1 { font-size: 30px; font-weight: 700; }
-.login-card-caption { margin: 10px 0 24px; }
-.login-form { gap: 18px; }
-.login-remember { align-items: center; min-height: 36px; }
-.login-help { padding: 0; margin-top: 20px; background: transparent; border: 0; text-align: center; }
-.login-brand { margin-top: -64px; }
-.login-close { border-radius: var(--radius-control); }
 @media (max-width: 640px) {
-  .login-screen-inner { padding: max(12px,env(safe-area-inset-top,0px)) 20px max(28px,env(safe-area-inset-bottom,0px)); background: #fff; }
-  .login-brand { margin-top: 0; }
-  .login-card { border: 0; box-shadow: none; padding: 10px 0 24px; border-radius: 0; }
-  .login-card h1 { font-size: 29px; }
-  .login-help { text-align: left; font-size: 12px; }
   .home-section-heading h2, .areas-heading-row h2, .home-faq h2 { font-size: 27px; }
   .editorial-help .help-grid { gap: 30px; }
   .editorial-help .idea-art { max-height: none; }

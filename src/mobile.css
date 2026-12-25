@@ -99,21 +99,6 @@
   .participation-options { max-height: min(320px,42dvh); border-radius: 12px; }
   .participation-option { min-height: 48px; font-size: 14px; }
   .platform-form-card [role='radio'] { min-height: 48px; }
-  .login-screen-inner { min-height: 100dvh; padding: max(12px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px)); }
-  .login-brand { position: static; padding: 0; margin: 0; }
-  .login-brand img { width: 200px; height: 176px; }
-  .login-main { position: static; margin-top: -18px; padding: 0; }
-  .login-card { max-width: 420px; border: 0; box-shadow: none; padding: 10px 0 24px; border-radius: 0; }
-  .login-card::before, .login-card-eyebrow { display: none; }
-  .login-card h1 { font-size: 29px; }
-  .login-card-caption { margin: 10px 0 23px; font-size: 13px; }
-  .login-close { top: max(12px,env(safe-area-inset-top,0px)); right: 14px; width: 44px; height: 44px; }
-  .login-form { gap: 17px; }
-  .login-remember { min-height: 44px; align-items: center; font-size: 13px; }
-  .login-remember input { width: 20px; height: 20px; flex-shrink: 0; }
-  .login-remember small { display: none; }
-  .login-submit { min-height: 50px; border-radius: 12px; }
-  .login-help { margin-top: 18px; padding: 12px; font-size: 12px; border-radius: 12px; }
   .journey-page { width: calc(100% - 32px); margin: 24px auto 32px; gap: 16px; }
   .journey-heading { gap: 8px; }
   .journey-heading h1 { font-size: 29px; }
@@ -175,8 +160,6 @@
   .cabinet-record-main { flex-basis: 100%; }
 }
 @media (max-width: 760px) and (max-height: 620px) {
-  .login-brand img { width: 150px; height: 115px; }
-  .login-main { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mobile-bottom-nav > button > span:first-child, .install-sheet { transition: none; animation: none; }
@@ -194,8 +177,6 @@
   .cabinet-contacts > span { max-width: 100%; }
   .cabinet-search > button { width: 44px; min-width: 44px; height: 44px; }
   .workflow-dialog-heading > button { width: 44px; height: 44px; flex-basis: 44px; }
-  .password-visibility-toggle { width: 44px; height: 44px; right: 2px; }
-  .login-password-field .pervik-input { padding-right: 48px; }
   dialog.install-dialog[open], dialog.modal-frame[open] { align-items: flex-end; }
   .mobile-step-details summary { display: flex; min-height: 44px; align-items: center; gap: 5px; }
   .tracking-help summary { font-size: 12px; }
@@ -247,15 +228,12 @@
   .platform-form-card [type='submit'] { min-height: 50px; border-radius: 12px; box-shadow: none; }
   .platform-form-card > p { line-height: 1.6; }
   .participation-options { box-shadow: 0 14px 35px #20131a20; }
-  .login-input { font-size: 16px; }
-  .login-screen-inner { background: radial-gradient(ellipse at 50% 0%,#fff1f3,transparent 280px),#fff; }
 }
 @media (max-width: 1024px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
   .platform-shell { --mobile-nav-height: calc(54px + env(safe-area-inset-bottom,0px)); }
   .mobile-bottom-nav { padding-top: 2px; }
   .mobile-bottom-nav > button { min-height: 48px; gap: 0; }
   .mobile-hero-label { margin-bottom: 10px; }
-  .login-brand img { width: 150px; height: 115px; }
 }
 
 /* Hide navigation while the keyboard is open. */

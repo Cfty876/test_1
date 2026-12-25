@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { CrossIcon } from './Icons.tsx';
 import { authenticate, type UserSession } from '../utils/auth.ts';
 import { clearRememberedPassword, loadRememberedPassword, saveRememberedPassword } from '../utils/rememberedCredentials.ts';
@@ -122,25 +122,31 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   return (
     <ModalDialog labelledBy="login-modal-title" onClose={onClose} busy={isSubmitting} fullScreen className="login-screen">
       <div className="login-screen-inner">
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={isSubmitting}
-          aria-label="Закрыть окно входа"
-          className="login-close"
-        >
-          <CrossIcon size={18} strokeWidth={2} />
-        </button>
-
-        <div className="login-brand">
-          <img src="/brand/ekb-council-logo.svg" alt="Логотип Совета Первых местного отделения города Екатеринбург" />
-        </div>
+        <header className="login-topbar">
+          <div className="login-logo">
+            <img src="/brand/ekb-council-logo.svg" alt="Первик — Совет Первых Екатеринбурга" width="128" height="118" />
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isSubmitting}
+            aria-label="Закрыть окно входа"
+            className="login-close"
+          >
+            <CrossIcon size={18} strokeWidth={2} />
+          </button>
+        </header>
 
         <main className="login-main">
-          <div className="login-card modal-animate">
-            <h1 id="login-modal-title">Вход в кабинет</h1>
-            <p className="login-card-caption">Для председателей и команды Совета</p>
-
+          <div className="login-intro">
+            <h1 id="login-modal-title">Вход <span>в кабинет</span></h1>
+            <p>Для председателей и команды Совета</p>
+            <img className="login-tram" alt="" width="768" height="259"
+              src="/brand/city-tram-768.webp"
+              srcSet="/brand/city-tram-768.webp 768w, /brand/city-tram-1536.webp 1536w"
+              sizes="(max-width: 840px) min(100vw, 460px), min(56vw, 680px)" />
+          </div>
+          <div className="login-card">
             <form ref={formRef} onSubmit={handleSubmit} className="login-form" autoComplete="on" name="platform-login">
           <div>
             <label
@@ -234,6 +240,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             className="login-submit"
           >
             {isSubmitting ? 'Проверяем…' : 'Войти'}
+            <ArrowRight size={22} strokeWidth={1.8} aria-hidden="true" />
           </button>
             </form>
 
