@@ -260,6 +260,16 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   outline-offset: 2px;
 }
 
+/* Pointer focus transfers to and from dialog controls. Leave editable fields,
+   validation, keyboard navigation and forced-colour focus indicators intact. */
+@media (forced-colors: none) {
+  html[data-pointer-input] :is(button, a[href], summary, [role="button"], [role="tab"],
+    input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"]):focus,
+  html[data-pointer-input] :is(.direction-option, .cover-option, .profile-upload):focus-within {
+    outline: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

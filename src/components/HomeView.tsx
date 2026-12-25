@@ -2,7 +2,7 @@ import { CityPanorama } from './CityPanorama.tsx';
 import type { InitiativeDirection } from '../utils/initiativeDirections.ts';
 import { COUNCIL_NAME } from '../utils/brand.ts';
 import { INITIATIVE_DIRECTIONS } from '../utils/initiativeDirections.ts';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import type { HelpArea } from './ApplicationFormView.tsx';
 import { type PublicInitiative } from '../utils/publicInitiatives.ts';
@@ -26,7 +26,24 @@ interface HomeViewProps {
 
 
 export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiative, onCatalog, onActivist, onGoToForm, featuredInitiatives, featuredLoadError, onTrack, likedIds, likingId, onLike }) => {
-  return <div className="platform-home">
+  const home = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = home.current;
+    if (!root || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Nothing is hidden while images or scripts load. Only animate the first entry.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add('landing-arrived');
+      }
+    }, { rootMargin: '12px 0px' });
+    root.querySelectorAll('.city-tram, .idea-process-steps, .team-poster, .area-card, .city-centre')
+      .forEach(element => { if (!element.classList.contains('landing-arrived')) observer.observe(element); });
+    return () => observer.disconnect();
+  }, [featuredInitiatives]);
+
+  return <div className="platform-home" ref={home}>
     <main className="platform-home-main">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-intro">
@@ -43,7 +60,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
         <CityPanorama />
       </section>
 
-      <HowItWorks onStart={() => onGoToForm()} />
+      <HowItWorks />
       <HelpWanted initiatives={featuredInitiatives} loadError={featuredLoadError} onDetails={onOpenInitiative} onLike={onLike} likedIds={likedIds} likingId={likingId} onCatalog={onCatalog} />
 
       <section id="directions" tabIndex={-1} className="areas-section home-nav-target" aria-labelledby="areas-heading">

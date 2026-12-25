@@ -16,6 +16,19 @@ import './maintenance.css';
 import './journey.css';
 import './directions.css';
 import './city.css';
+import './landing.css';
+
+// A native dialog may mark its first button as focus-visible even after a tap.
+// Track actual input rather than screen width so a phone keyboard still works.
+const inputEvents = new AbortController();
+const options = { capture: true, signal: inputEvents.signal };
+document.addEventListener('pointerdown', () => {
+  document.documentElement.setAttribute('data-pointer-input', '');
+}, options);
+document.addEventListener('keydown', () => {
+  document.documentElement.removeAttribute('data-pointer-input');
+}, options);
+if (import.meta.hot) import.meta.hot.dispose(() => inputEvents.abort());
 
 createRoot(document.getElementById('root')!).render(<SiteAccessGate><MobileAppProvider><App /></MobileAppProvider></SiteAccessGate>);
 registerServiceWorker();

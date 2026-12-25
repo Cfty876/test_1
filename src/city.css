@@ -235,7 +235,7 @@
 }
 .platform-home .idea-process-steps p { font-size: 16px; line-height: 1.5; color: var(--muted-ink); }
 .platform-home .idea-process-steps h3 { margin-bottom: 6px; font-size: 17px; }
-.platform-home :is(.idea-process-start, .ideas-all-link) {
+.platform-home .ideas-all-link {
   min-height: 44px;
   gap: 9px;
   font-size: 16px;
@@ -250,11 +250,6 @@
 }
 .idea-process h2 span { color: var(--red); }
 .city-tram, .city-centre { display: block; width: 100%; height: auto; }
-.platform-home .idea-process-start {
-  padding: 0 18px;
-  background: var(--tint);
-  border-radius: 14px;
-}
 .platform-home-main > section.home-faq.home-nav-target:not(.home-footer) { border-bottom: 0; }
 .platform-home .home-footer { background: var(--wash); border-top: 0; }
 .platform-home .footer-bottom { font-size: 14px; gap: 0 20px; }
@@ -367,7 +362,10 @@
   .area-card:hover .area-arrow { background: var(--red); border-color: var(--red); color: white; }
   .area-card:hover .area-arrow svg { transform: rotate(45deg); }
 }
-.area-card:is(:focus-visible,:active) .area-arrow { background: var(--red); border-color: var(--red); color: white; }
+.area-card:active .area-arrow,
+html:not([data-pointer-input]) .area-card:focus-visible .area-arrow {
+  background: var(--red); border-color: var(--red); color: white;
+}
 .area-card:active {
   transform: scale(.967);
   transition-duration: .09s;
@@ -405,7 +403,7 @@
   .platform-home .editorial-help .ideas-all-link { font-size: 14px; gap: 4px; }
   .platform-home .area-grid { gap: clamp(10px, 3vw, 18px); }
   .platform-home .areas-heading-row p { font-size: 15px; line-height: 1.4; margin-top: 8px; }
-  .platform-home .idea-process-steps { grid-template-columns: minmax(0,1fr); gap: 0; margin-bottom: 6px; }
+  .platform-home .idea-process-steps { grid-template-columns: minmax(0,1fr); gap: 0; }
   .platform-home .idea-process-steps li {
     display: grid;
     grid-template-columns: 44px auto;
@@ -419,7 +417,7 @@
   .platform-home .idea-process-index > span { font-size: 21px; }
   .platform-home .idea-process-steps h3 { font-size: 16px; margin: 2px 0 0; }
   .platform-home .idea-process-steps p { font-size: 15px; line-height: 1.4; }
-  .platform-home .idea-process-start { margin: 14px 0 0; }
+  .platform-home .idea-process-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
   .mobile-bottom-nav > button { min-width: 0; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
