@@ -367,7 +367,7 @@ export default function App() {
     document.title = title ? `${title} — Первик · Совет Первых местного отделения города Екатеринбург` : 'Движение Первых — Совет Первых местного отделения города Екатеринбург';
   }, [currentView, initiativeId, publishedInitiatives]);
   const backFromForm = () => resolvedSupport ? navigate('initiative', resolvedSupport.id) : handleGoHome();
-  const mobileNavigation = currentView !== 'form';
+  const mobileNavigation = currentView !== 'form' && currentView !== 'home';
   const openIdeas = () => navigate('initiatives');
   const openInitiative = (initiative: PublicInitiative) => navigate('initiative', initiative.id);
   const backToIdeas = () => {
@@ -402,7 +402,7 @@ export default function App() {
       {currentView === 'not-found' && <NotFoundView />}
       {/* Screen 1: Home */}
       {currentView === 'home' && (
-        <HomeView onDirection={direction => { handleGoToForm(); const url = new URL(location.href); url.searchParams.set('direction', direction); history.replaceState(history.state, '', url); }} onOpenInitiative={openInitiative} onCatalog={openIdeas} likedIds={likedIds} likingId={likingId} onLike={handleLike} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onActivist={() => handleGoToForm(undefined, undefined, undefined, 'activist')} onGoToForm={handleGoToForm} onOpenLogin={handleOpenLogin} featuredInitiatives={featuredInitiatives} featuredLoadError={featuredLoadError} />
+        <HomeView onDirection={direction => { handleGoToForm(); const url = new URL(location.href); url.searchParams.set('direction', direction); history.replaceState(history.state, '', url); }} onOpenInitiative={openInitiative} onCatalog={openIdeas} likedIds={likedIds} likingId={likingId} onLike={handleLike} onTrack={() => { setReceipt(readReceipt()); navigate('track'); }} onActivist={() => handleGoToForm(undefined, undefined, undefined, 'activist')} onGoToForm={handleGoToForm} featuredInitiatives={featuredInitiatives} featuredLoadError={featuredLoadError} />
       )}
 
       {currentView === 'initiatives' && <InitiativeCatalog initiatives={publishedInitiatives} loading={publicLoading} loadError={publicLoadError} onRetry={() => setPublicRevision(value => value + 1)} likedIds={likedIds} likingId={likingId} onLike={handleLike} onOpen={openInitiative} onStart={() => handleGoToForm()} onHome={handleGoHome} />}

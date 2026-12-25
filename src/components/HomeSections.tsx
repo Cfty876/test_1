@@ -11,7 +11,13 @@ const IDEA_STEPS = [
 ];
 export function HowItWorks({ onStart }: { onStart: () => void }) {
   return <section id="how-to-join" tabIndex={-1} className="how-section idea-process home-nav-target" aria-labelledby="how-title">
-    <div className="home-section-heading"><div><h2 id="how-title">Как идея становится делом</h2></div></div>
+    <div className="home-section-heading">
+      <h2 id="how-title">Как идея становится <span>делом</span></h2>
+      <img className="city-tram" src="/brand/city-tram-1536.webp"
+        srcSet="/brand/city-tram-768.webp 768w, /brand/city-tram-1536.webp 1536w"
+        sizes="(max-width: 760px) 110vw, (min-width: 1300px) 680px, 54vw"
+        width={1536} height={518} loading="lazy" decoding="async" alt="" />
+    </div>
     <ol className="idea-process-steps">{IDEA_STEPS.map((step, index) => <li key={step.title}>
       <div className="idea-process-index"><span>{String(index + 1).padStart(2, '0')}</span><step.icon size={22} strokeWidth={1.5} aria-hidden="true" /></div>
       <h3>{step.title}</h3><p>{step.text}</p>

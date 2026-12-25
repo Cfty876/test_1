@@ -41,11 +41,12 @@ export function CityPanorama() {
       if (motion.matches || !visible || document.hidden || !img.naturalWidth) return;
       const width = Math.min(1800, Math.round(canvas.clientWidth * window.devicePixelRatio));
       if (!width) return;
-      const height = 2 * Math.ceil(width * .04);
+      const phone = img.currentSrc.includes('Pervik-phone-');
+      const height = 2 * Math.ceil(width * (phone ? .0975 : .04));
       canvas.width = water.width = width;
       canvas.height = water.height = height;
-      // Stretch the last 8.2% downwards, independent of the selected srcset density.
-      const scaledHeight = height / .082;
+      // The portrait shoreline begins higher in the frame than the desktop one.
+      const scaledHeight = height / (phone ? .13 : .082);
       source.drawImage(img, 0, height - scaledHeight, width, scaledHeight);
       last = 0;
       draw(performance.now());
@@ -70,12 +71,17 @@ export function CityPanorama() {
     };
   }, []);
 
-  return <div className="home-art">
-    <img ref={photo} src="/brand/Pervik-1600.webp"
+  return <div className="home-art"><div className="city-frame">
+    <picture>
+      <source media="(max-width: 760px) and (max-aspect-ratio: 2/3)"
+        srcSet="/brand/Pervik-phone-640.webp 640w, /brand/Pervik-phone-1024.webp 1024w"
+        sizes="108vw" width={1024} height={1536} />
+      <img ref={photo} src="/brand/Pervik-1600.webp"
       srcSet="/brand/Pervik-960.webp 960w, /brand/Pervik-1600.webp 1600w, /brand/Pervik-4K.webp 3840w"
-      sizes="(max-width: 760px) 106vw, (min-width: 1540px) 1540px, 100vw"
+      sizes="(max-width: 760px) min(280vw, 138vh), (min-width: 1540px) 1540px, 100vw"
       width={1600} height={900} fetchPriority="high"
-      alt="Екатеринбург. Дом Севастьянова и небоскрёб «Высоцкий» со стороны Городского пруда" />
+        alt="Екатеринбург. Дом Севастьянова и небоскрёб «Высоцкий» со стороны Городского пруда" />
+    </picture>
     <canvas aria-hidden="true" ref={surface} />
-  </div>;
+  </div></div>;
 }

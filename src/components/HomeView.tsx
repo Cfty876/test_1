@@ -19,14 +19,13 @@ interface HomeViewProps {
   likedIds: string[];
   likingId: string | null;
   onLike: (id: string) => Promise<void>;
-  onOpenLogin: () => void;
   featuredInitiatives: FeaturedInitiative[];
   featuredLoadError: boolean;
   onTrack: () => void;
 }
 
 
-export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiative, onCatalog, onActivist, onGoToForm, onOpenLogin, featuredInitiatives, featuredLoadError, onTrack, likedIds, likingId, onLike }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiative, onCatalog, onActivist, onGoToForm, featuredInitiatives, featuredLoadError, onTrack, likedIds, likingId, onLike }) => {
   return <div className="platform-home">
     <main className="platform-home-main">
       <section className="home-hero" aria-labelledby="home-title">
@@ -44,30 +43,51 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
         <CityPanorama />
       </section>
 
+      <HowItWorks onStart={() => onGoToForm()} />
+      <HelpWanted initiatives={featuredInitiatives} loadError={featuredLoadError} onDetails={onOpenInitiative} onLike={onLike} likedIds={likedIds} likingId={likingId} onCatalog={onCatalog} />
+
       <section id="directions" tabIndex={-1} className="areas-section home-nav-target" aria-labelledby="areas-heading">
         <div className="areas-heading-row">
           <div>
             <h2 id="areas-heading">Направления</h2>
+            <p>Выбери направление, чтобы подать инициативу.</p>
           </div>
         </div>
         <div className="area-grid">
           {INITIATIVE_DIRECTIONS.map(area => (
-            <button type="button" key={area.id} onClick={() => onDirection(area.id)} className="area-card">
-              <img
-                src={`/illustrations/directions/${area.id}-960.webp`}
-                srcSet={`/illustrations/directions/${area.id}-384.webp 384w, /illustrations/directions/${area.id}-960.webp 960w`}
-                sizes="auto, (max-width: 1300px) 22vw, 282px"
-                alt="" width={960} height={640} loading="lazy" decoding="async"
-              />
-              <span className="area-title">{area.label}<ArrowUpRight size={18} aria-hidden="true" /></span>
-              <span className="area-description">{area.description}</span>
+            <button type="button" key={area.id} onClick={() => onDirection(area.id)} className="area-card"
+              onPointerDown={event => {
+                if (!event.isPrimary || event.button !== 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const card = event.currentTarget;
+                const bounds = card.getBoundingClientRect();
+                const wave = card.querySelector<HTMLElement>('.area-wave');
+                if (!wave) return;
+                wave.style.left = (event.clientX - bounds.left) + 'px';
+                wave.style.top = (event.clientY - bounds.top) + 'px';
+                wave.getAnimations().forEach(animation => animation.cancel());
+                wave.animate([
+                  { transform: 'translate(-50%, -50%) scale(.02)', opacity: .20 },
+                  { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
+                ], { duration: 480, easing: 'cubic-bezier(.15,.7,.25,1)' });
+              }}>
+              <span className="area-wave" aria-hidden="true" />
+              <span className="area-art">
+                <img
+                  src={`/illustrations/directions/${area.id}-960.webp`}
+                  srcSet={`/illustrations/directions/${area.id}-384.webp 384w, /illustrations/directions/${area.id}-960.webp 960w`}
+                  sizes="auto, (max-width: 900px) 45vw, (max-width: 1300px) 23vw, 285px"
+                  alt="" width={960} height={640} loading="lazy" decoding="async"
+                />
+              </span>
+              <span className="area-copy">
+                <span className="area-title">{area.label}</span>
+                <span className="area-description">{area.description}</span>
+              </span>
+              <span className="area-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
             </button>
           ))}
         </div>
       </section>
-
-      <HowItWorks onStart={() => onGoToForm()} />
-      <HelpWanted initiatives={featuredInitiatives} loadError={featuredLoadError} onDetails={onOpenInitiative} onLike={onLike} likedIds={likedIds} likingId={likingId} onCatalog={onCatalog} />
 
       <section id="questions" tabIndex={-1} className="home-faq home-nav-target" aria-labelledby="home-faq-title"><div><h2 id="home-faq-title">Вопросы и ответы</h2></div><div className="home-faq-list">
         <details><summary>Нужен ли аккаунт?</summary><p>Нет. Сохрани код заявки, чтобы узнать решение, исправить или отозвать заявку.</p></details>
@@ -76,6 +96,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
         <details><summary>Кто увидит мои данные?</summary><p>В каталоге видны имя автора и описание. Контакты доступны только команде, поэтому не добавляй их в описание.</p></details>
       </div></section>
 
+      <img className="city-centre" src="/brand/city-centre-1536.webp"
+        srcSet="/brand/city-centre-768.webp 768w, /brand/city-centre-1536.webp 1536w"
+        sizes="(max-width: 760px) 138vw, (min-width: 1300px) 1200px, 92vw"
+        width={1536} height={500} loading="lazy" decoding="async" alt="" />
       <footer id="contacts" tabIndex={-1} className="home-footer home-nav-target" aria-label="Информация о Движении Первых и контакты">
         <div className="footer-main">
           <section className="footer-about">
@@ -116,9 +140,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onDirection, onOpenInitiativ
 
         <div className="footer-bottom">
           <a href="/documents/2026-11-01/index.html" target="_blank" rel="noopener noreferrer">Документы · тестовая редакция</a>
-          <span><a href="https://xn--90acagbhgpca7c8c7f.xn--p1ai/regional-offices/regionalnoe-otdelenie-sverdlovskoy-oblasti_41/" target="_blank" rel="noreferrer">Об отделении</a></span>
-          <button type="button" onClick={onOpenLogin}>Для команды <ArrowUpRight size={14} /></button>
-          <button type="button" onClick={onTrack}>Моя заявка <ArrowUpRight size={14} /></button>
+          <a href="https://xn--90acagbhgpca7c8c7f.xn--p1ai/regional-offices/regionalnoe-otdelenie-sverdlovskoy-oblasti_41/" target="_blank" rel="noreferrer">Об отделении</a>
         </div>
       </footer>
     </main>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
 // Dialogs can overlap while one view closes and the next opens. Only the last
 // closing dialog may unlock the document, regardless of their cleanup order.
@@ -10,14 +10,15 @@ interface Props {
   labelledBy: string;
   onClose: () => void;
   busy?: boolean;
+  preserveScroll?: boolean;
   fullScreen?: boolean;
   className?: string;
 }
 
 /** Native dialogs keep keyboard focus and screen readers inside the open window. */
-export function ModalDialog({ children, labelledBy, onClose, busy = false, fullScreen = false, className = '' }: Props) {
+export function ModalDialog({ children, labelledBy, onClose, busy = false, preserveScroll = false, fullScreen = false, className = '' }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
     const previouslyFocused = document.activeElement;
     if (!dialog) return;
@@ -39,8 +40,11 @@ export function ModalDialog({ children, labelledBy, onClose, busy = false, fullS
       }
       if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected &&
           (!openDialogs.size || [...openDialogs].some(open => open.contains(previouslyFocused)))) previouslyFocused.focus({ preventScroll: true });
+      if (preserveScroll && !openDialogs.size && (window.scrollX !== originalOverflow.x || window.scrollY !== originalOverflow.y)) {
+        window.scrollTo({ left: originalOverflow.x, top: originalOverflow.y, behavior: 'instant' });
+      }
     };
-  }, []);
+  }, [preserveScroll]);
   return <dialog ref={ref} role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-busy={busy} className={`${fullScreen ? 'modal-fullscreen' : 'modal-frame'} ${className}`} onKeyDown={(event) => {
     if (event.target instanceof Element && event.target.closest('dialog') !== event.currentTarget) return;
     if (event.key !== 'Tab') return;

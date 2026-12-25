@@ -1,13 +1,13 @@
 import { InstallAppMenuButton } from './InstallApp.tsx';
-import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { CircleUserRound, Menu, X } from 'lucide-react';
 import { ModalDialog } from './ModalDialog.tsx';
 import type { HelpArea } from '../utils/auth.ts';
 
 const LINKS = [
-  { id: 'directions', label: 'Направления' },
   { id: 'how-to-join', label: 'Как участвовать' },
   { id: 'need-team', label: 'Нужна команда' },
+  { id: 'directions', label: 'Направления' },
   { id: 'questions', label: 'Вопросы и ответы' },
   { id: 'contacts', label: 'Контакты' },
 ] as const;
@@ -20,6 +20,27 @@ export function HomeNavigation({ brand, signedIn, onLogin, onStart, onTrack, onH
   const closeTimer = useRef<number | null>(null);
   const actionFrame = useRef(0);
   const [activeId, setActiveId] = useState('');
+  const toggle = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    const trigger = toggle.current;
+    const close = closeButton.current;
+    if (!open || !trigger || !close) return;
+    const align = () => {
+      const { left, top } = trigger.getBoundingClientRect();
+      close.style.left = left + 'px';
+      close.style.top = top + 'px';
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(trigger.parentElement ?? trigger);
+    window.addEventListener('resize', align);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', align);
+    };
+  }, [open]);
 
   useEffect(() => () => { if (closeTimer.current !== null) window.clearTimeout(closeTimer.current); cancelAnimationFrame(actionFrame.current); }, []);
 
@@ -93,15 +114,15 @@ export function HomeNavigation({ brand, signedIn, onLogin, onStart, onTrack, onH
       <CircleUserRound size={18} strokeWidth={1.8} aria-hidden="true" />
       {signedIn ? 'Кабинет' : 'Войти'}
     </button>
-    <button type="button" className="home-nav-toggle" aria-label="Открыть меню" aria-haspopup="dialog"
+    <button ref={toggle} type="button" className="home-nav-toggle" aria-label="Открыть меню" aria-haspopup="dialog"
       aria-expanded={open} aria-controls={open ? 'home-full-menu' : undefined} onClick={openMenu}>
       <Menu size={21} aria-hidden="true" />
     </button>
-    {open && <ModalDialog labelledBy="home-menu-title" className={closing ? 'home-menu-dialog is-closing' : 'home-menu-dialog'} onClose={() => closeMenu()} busy={closing}>
+    {open && <ModalDialog preserveScroll labelledBy="home-menu-title" className={closing ? 'home-menu-dialog is-closing' : 'home-menu-dialog'} onClose={() => closeMenu()} busy={closing}>
       <div id="home-full-menu" className="home-menu-surface">
         <h2 id="home-menu-title" className="sr-only">Меню Первика</h2>
-        <button type="button" className="home-menu-close" aria-label="Закрыть меню" onClick={() => closeMenu()}>
-          <X size={18} aria-hidden="true" />
+        <button ref={closeButton} type="button" className="home-menu-close" aria-label="Закрыть меню" onClick={() => closeMenu()}>
+          <X size={21} aria-hidden="true" />
         </button>
         <a href="/" className="home-menu-brand" onClick={goHome}>
           <img src="/brand/ekb-council-logo.svg" alt="Первик — на главную" width="160" height="148" />
