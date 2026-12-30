@@ -1,0 +1,89 @@
+/* Shared by the member, school and council calendars. */
+.community-calendar { container-type:inline-size; min-width:0; }
+.council-dates {
+  display:grid; grid-template-columns:minmax(0,1.52fr) minmax(280px,1fr);
+  gap:20px; align-items:start; color:#202837; margin-top:20px;
+}
+:is(.council-dates,.priority-picker) [data-priority=high] { --dot:#df002b; --wash:#ffedf1; --tone:#a50022; }
+:is(.council-dates,.priority-picker) [data-priority=normal] { --dot:#1162c2; --wash:#deedff; --tone:#114c91; }
+:is(.council-dates,.priority-picker) [data-priority=low] { --dot:#67baf1; --wash:#edf9ff; --tone:#175876; }
+.council-dates i,.priority-picker i {
+  display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--dot); flex:none;
+}
+.dates-sheet,.dates-agenda {
+  background:white; padding:22px; border:1px solid #e1e8f1; border-radius:24px;
+  min-width:0; box-shadow:0 6px 24px #12396206;
+}
+.council-dates button { cursor:pointer; }
+.council-dates button:focus-visible { outline:3px solid #164780; outline-offset:2px; z-index:1; }
+.dates-bar,.dates-agenda>h3 { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.council-dates h3 { font:700 clamp(17px,2.4cqi,23px)/1.3 var(--font-display); margin:0; }
+.dates-bar h3 { margin-right:auto; }
+.dates-bar h3::first-letter { text-transform:uppercase; }
+.dates-bar h3 span,.dates-agenda h3 span { color:#60748d; }
+.dates-bar button {
+  min-height:42px; min-width:42px; display:grid; place-items:center;
+  background:#f3f6fb; border-radius:13px; font-size:14px;
+}
+.dates-bar button:first-of-type { background:#eaf3ff; color:#164780; padding:0 13px; }
+.dates-bar button:hover,.dates-next button:hover { background:#e1edff; }
+.dates-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin:16px 0; }
+.dates-grid>span { text-align:center; font-size:13px; color:#607089; padding:6px 0; }
+.dates-grid>button {
+  background:var(--wash,#f6f8fc); color:var(--tone,#222c3c); display:grid;
+  grid-template-rows:1fr 14px; justify-items:center; align-items:end;
+  min-height:clamp(54px,7cqi,74px); font-size:17px; line-height:1.35;
+  border-radius:14px; padding:6px 0; font-variant-numeric:tabular-nums;
+}
+.dates-grid>button[data-outside=true] { color:#67778c; background:#fff; }
+.dates-grid>button:hover { box-shadow:inset 0 0 0 2px #abcbee; }
+.dates-grid>button[aria-current=date] > span:first-child { text-decoration:underline 2px; text-underline-offset:3px; }
+.dates-grid>button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--dot,#164780); background:var(--wash,#e6f0ff); color:#102c50; font-weight:700; }
+.dates-grid>button[aria-pressed=true]:focus-visible { outline-offset:1px; }
+.date-marks,.dates-key,.dates-key span,.date-meta,.date-meta span,.priority-picker label span { display:flex; align-items:center; gap:7px; }
+.date-marks { align-self:center; gap:3px; }
+.date-marks i { width:6px; height:6px; }
+.date-marks small { font-size:11px; line-height:1; }
+.dates-key { flex-wrap:wrap; gap:8px 16px; border-top:1px solid #e5ebf4; padding-top:16px; font-size:13px; color:#465a76; }
+.dates-key>span:first-child { margin-right:auto; }
+.dates-agenda>h3 { justify-content:space-between; margin-bottom:16px; }
+.dates-agenda h3 span { font:400 14px/1.5 var(--font-text); }
+.dates-agenda article { background:var(--wash); padding:16px; border-radius:16px; margin-top:10px; overflow-wrap:anywhere; }
+.date-meta { flex-wrap:wrap; color:var(--tone); font-size:12px; }
+.date-meta span { background:white; padding:5px 9px; border-radius:30px; }
+.council-dates h4 { font:700 16px/1.4 var(--font-display); margin:14px 0 10px; }
+.dates-agenda article p { display:flex; gap:8px; align-items:flex-start; font-size:14px; line-height:1.55; margin:5px 0; }
+.dates-agenda article svg { flex:none; margin-top:3px; color:var(--tone); }
+.dates-agenda article .date-description { white-space:pre-wrap; display:block; margin-top:12px; }
+.dates-empty { display:grid; justify-items:center; text-align:center; gap:10px; padding:26px 12px; color:#465d7a; background:#f3f7fd; border-radius:16px; font-size:15px; }
+.dates-next { margin-top:24px; }
+.dates-next button { display:flex; align-items:center; gap:10px; padding:14px 2px; min-height:48px; border-top:1px solid #e5ebf4; width:100%; text-align:left; font-size:14px; line-height:1.45; }
+.dates-next span { overflow-wrap:anywhere; }
+.dates-next time { margin-left:auto; flex:none; font-size:13px; color:#455c78; }
+.priority-picker>div { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.workflow-dialog .priority-picker label { flex:1 1 105px; position:relative; cursor:pointer; margin:0; display:block; }
+.workflow-dialog .priority-picker input { position:absolute; opacity:0; width:1px; height:1px; }
+.priority-picker label span { justify-content:center; border-radius:12px; min-height:46px; font-size:14px; border:1px solid #dce3ed; }
+.priority-picker input:checked+span { color:var(--tone); background:var(--wash); border-color:var(--dot); box-shadow:inset 0 0 0 1px var(--dot); }
+.priority-picker input:focus-visible+span { outline:3px solid #164780; outline-offset:2px; }
+@container (max-width:780px) {
+  .council-dates { grid-template-columns:minmax(0,1fr); gap:14px; }
+}
+@container (max-width:500px) {
+  .dates-sheet { padding:12px 8px; border-radius:18px; }
+  .dates-agenda { padding:16px; border-radius:18px; }
+  .dates-bar { padding:0 4px; display:grid; grid-template-columns:44px 1fr 44px; }
+  .dates-bar h3 { grid-column:1/-1; margin:0 auto 6px; font-size:19px; }
+  .dates-bar button:nth-of-type(2) { grid-row:2; grid-column:1; }
+  .dates-grid { gap:3px; margin:8px 0 14px; }
+  .dates-grid>button { min-height:46px; padding:4px 0; font-size:15px; border-radius:10px; }
+  .dates-key { gap:8px; justify-content:space-evenly; font-size:12px; padding-top:12px; }
+  .dates-key>span:first-child { width:100%; justify-content:center; }
+  .date-marks { gap:2px; }
+  .date-marks i { width:5px; height:5px; }
+  .date-marks small { font-size:10px; }
+}
+@container (max-width:320px) {
+  .date-marks:has(i:nth-child(3)) small { display:none; }
+  .dates-key span { gap:4px; }
+}

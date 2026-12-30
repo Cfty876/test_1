@@ -1,3 +1,4 @@
+import { BirthDateField } from './BirthDateField.tsx';
 import { ArrowRight, Lightbulb, Users } from 'lucide-react';
 import { DirectionInput } from './DirectionInput.tsx';
 import { parseTags, tagKey } from '../utils/movementDirections.ts';
@@ -24,6 +25,7 @@ export interface ApplicationFormData {
   directionTags?: string[];
   directionText?: string;
   name: string;
+  birthDate?: string;
   category: string;
   customCategoryText?: string;
   helpArea?: HelpArea;
@@ -106,7 +108,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   useEffect(() => { setPrivacyAcknowledged(false); }, [context]);
   const submission = useRef(savedDraft?.submission || { fingerprint: '', id: '', code: '' });
   const submitted = useRef(false);
-  const hasDraft = Boolean(formData.directionTags?.length) || formData.directionText !== defaultData.directionText || [formData.name, formData.description, formData.phone, formData.email, formData.vkUrl, formData.customCategoryText].some(value => value?.trim())
+  const hasDraft = Boolean(formData.directionTags?.length) || formData.directionText !== defaultData.directionText || [formData.name, formData.birthDate, formData.description, formData.phone, formData.email, formData.vkUrl, formData.customCategoryText].some(value => value?.trim())
     || (formData.isInitiative ? formData.direction !== initialDirection : Boolean(formData.helpAreas?.length));
   useEffect(() => {
     if (submitted.current) return;
@@ -161,7 +163,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
     setSubmitError('');
     setIsSubmitting(true);
     try {
-      const payload = { ...fields, directionTags: tags, direction: undefined, helpAreas: !isInitiativeOption ? (formData.helpAreas?.length ? formData.helpAreas : [formData.helpArea!]) : [formData.helpArea!], customCategoryText: isCustomOption ? formData.customCategoryText : undefined, participationRole: isSupport && initialImplementation ? formData.participationRole : undefined, ...(isSupport ? { supportInitiativeId: initialInitiative!.id, ...(initialImplementation ? { supportImplementationId: initialImplementation.id } : {}) } : {}) };
+      const payload = { ...fields, birthDate: fields.category === 'Хочу быть активистом' ? fields.birthDate : undefined, directionTags: tags, direction: undefined, helpAreas: !isInitiativeOption ? (formData.helpAreas?.length ? formData.helpAreas : [formData.helpArea!]) : [formData.helpArea!], customCategoryText: isCustomOption ? formData.customCategoryText : undefined, participationRole: isSupport && initialImplementation ? formData.participationRole : undefined, ...(isSupport ? { supportInitiativeId: initialInitiative!.id, ...(initialImplementation ? { supportImplementationId: initialImplementation.id } : {}) } : {}) };
       const fingerprint = JSON.stringify(payload);
       if (submission.current.fingerprint !== fingerprint) submission.current = { fingerprint, id: crypto.randomUUID(), code: createTrackingCode() };
       try { sessionStorage.setItem(`${DRAFT_KEY}:${context}`, JSON.stringify({ context, data: formData, submission: submission.current })); } catch { /* In-memory retry remains available. */ }
@@ -260,6 +262,11 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
             />
           </div>
 
+
+          {formData.category === 'Хочу быть активистом' && (
+            <BirthDateField id="form-birth-date" required value={formData.birthDate}
+              onChange={birthDate => setFormData(previous => ({ ...previous, birthDate }))} />
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>

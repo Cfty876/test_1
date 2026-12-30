@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import type {UserSession} from '../src/utils/auth.ts';
 import {canScoreMembers,canEditCalendar,isCuratorRoleInfo} from '../src/utils/permissions.ts';
-import {MERIT_LABELS,validDateRange,vkPost,type MeritKind,type MeritClaim,type MemberHubSnapshot,type MeritProject} from '../src/utils/memberHub.ts';
+import {isCalendarPriority,MERIT_LABELS,validDateRange,vkPost,type MeritKind,type MeritClaim,type MemberHubSnapshot,type MeritProject} from '../src/utils/memberHub.ts';
 import {readPlatformState,updatePlatformState,type PlatformState} from './platformStore.ts';
 import {getSessionVersion,createSessionUser} from './authApi.ts';
 type Env=Record<string,string|undefined>;
@@ -19,7 +19,7 @@ export async function handleMemberHub(req:IncomingMessage,res:ServerResponse,env
   const accountsByLogin=new Map(state.accounts.map(a=>[a.login,a]));const accountsById=new Map(state.accounts.map(a=>[a.id,a]));
   const my=state.accounts.find(a=>a.login===actor.login);const scoring=canScoreMembers(actor);const totals=new Map<string,number>();for(const entry of state.meritLedger)totals.set(entry.accountId,(totals.get(entry.accountId)||0)+entry.points);
   let lastPoints:number|undefined,rank=0;const ranking=eligible(state).map(a=>({id:a.id,name:a.name,school:a.branch||'Школа не указана',points:totals.get(a.id)||0,rank:0,mine:a.id===my?.id})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'ru')).map((row,index)=>{if(row.points!==lastPoints){rank=index+1;lastPoints=row.points;}return {...row,rank};});
-  const calendar=state.councilEvents.filter(e=>!e.cancelled).map(e=>({id:e.id,title:e.title,description:e.description,location:e.location,startDate:e.startDate,endDate:e.endDate,version:e.version,source:'event' as const}));
+  const calendar=state.councilEvents.filter(e=>!e.cancelled).map(e=>({id:e.id,title:e.title,description:e.description,location:e.location,startDate:e.startDate,endDate:e.endDate,version:e.version,priority:e.priority ?? 'normal' as const,source:'event' as const}));
   const projects=state.implementations.filter(i=>i.status!=='cancelled'&&i.startDate&&i.endDate).map(i=>({id:i.id,title:i.initiativeTitle,startDate:i.startDate!,endDate:i.endDate!,location:i.organization,description:i.status==='proposed'?'Дата предложена, запуск ещё не согласован.':'Реализация инициативы.',source:'initiative' as const,status:i.status}));
   const meritProjects:MeritProject[]=state.implementations.filter(i=>i.status==='completed'&&(scoring||i.ownerLogin===actor.login)).flatMap(i=>{const owner=accountsByLogin.get(i.ownerLogin);return owner?[{id:i.id,accountId:owner.id,title:i.initiativeTitle,location:i.organization,scope:i.scope,eventDate:i.report?.eventDate,description:i.report?.description||'',links:i.report?.links||[]}]:[];});
   const projectsById=new Map(meritProjects.map(p=>[p.id,p]));
@@ -38,7 +38,9 @@ export async function handleMemberHub(req:IncomingMessage,res:ServerResponse,env
    if(current&&body.cancel===true){return {state:{...state,councilEvents:state.councilEvents.map(e=>e.id===current.id?{...e,cancelled:true,version:e.version+1}:e)},result:{status:200}};}
    const title=typeof body.title==='string'?body.title.trim():'';const location=typeof body.location==='string'?body.location.trim():'';const description=typeof body.description==='string'?body.description.trim():'';
    if(title.length<3||title.length>160||!location||location.length>200||description.length>3000||!validDateRange(body.startDate,body.endDate))return deny(400,'Укажите название, место и корректную дату или период.');
-   const event={id:current?.id||randomUUID(),title,description,location,startDate:body.startDate as string,endDate:body.endDate as string,version:(current?.version||0)+1,cancelled:false,authorName:actor.name,authorLogin:actor.login,requestId:current?.requestId||requestId};return {state:{...state,councilEvents:[event,...state.councilEvents.filter(e=>e.id!==event.id)]},result:{status:200}};
+   const priority = body.priority === undefined ? current?.priority ?? 'normal' : body.priority;
+   if (!isCalendarPriority(priority)) return deny(400,'Выберите важность события.');
+   const event={id:current?.id||randomUUID(),priority,title,description,location,startDate:body.startDate as string,endDate:body.endDate as string,version:(current?.version||0)+1,cancelled:false,authorName:actor.name,authorLogin:actor.login,requestId:current?.requestId||requestId};return {state:{...state,councilEvents:[event,...state.councilEvents.filter(e=>e.id!==event.id)]},result:{status:200}};
   }
   if(route==='/merit-claim'){
    const self=state.accounts.find(a=>a.login===actor.login);const recipient=eligible(state).find(a=>a.id===(body.accountId||self?.id));if(!recipient)return deny(400,'Выберите председателя из рейтинга.');if(recipient.id!==self?.id&&!canScoreMembers(actor))return deny(403,'Заявку можно подать только за себя.');

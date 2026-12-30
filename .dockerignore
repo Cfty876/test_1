@@ -15,3 +15,6 @@ deliverables
 scripts
 *.jpg
 *.png
+
+# Consolidated local archives and Docker disks
+.local-project/

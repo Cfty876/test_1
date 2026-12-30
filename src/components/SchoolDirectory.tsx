@@ -9,7 +9,7 @@ import { CabinetContacts, CabinetPagination } from './CabinetUI.tsx';
 import { InitiativeArt } from './InitiativeArt.tsx';
 import { ModalDialog } from './ModalDialog.tsx';
 
-const TONES: Record<string, string> = { 'Мероприятия': 'red', 'Медиа': 'blue', IT: 'yellow', 'Волонтёрство': 'green' };
+const TONES: Record<string, string> = { 'Мероприятия': 'red', 'Медиа': 'blue', IT: 'rose', 'Волонтёрство': 'green' };
 const PAGE_SIZE = 9;
 interface Props {
   initialSection: 'ideas' | 'people'; members: BaseMember[]; initiatives: PublicInitiative[];

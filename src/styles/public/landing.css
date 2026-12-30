@@ -23,7 +23,7 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.team-poster:nth-child(3n+2) { --paper: #ffdeb9; --pen: #ab3515; }
+.team-poster:nth-child(3n+2) { --paper: #dfeeff; --pen: #164780; }
 .team-poster:nth-child(3n) { --paper: #bdf1da; --pen: #116657; }
 .team-picture {
   position: relative;

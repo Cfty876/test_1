@@ -1,3 +1,4 @@
+import { validBirthDate } from '../src/utils/birthDate.ts';
 import { parseTags, recognizeTopic } from '../src/utils/movementDirections.ts';
 import { INITIATIVE_DIRECTIONS, isInitiativeDirection, directionCover } from '../src/utils/initiativeDirections.ts';
 import { getSnapshot, saveSnapshot, snapshotNotModified } from './snapshotCache.ts';
@@ -109,7 +110,9 @@ function normalizeForm(body: Record<string, unknown>): Omit<ApplicationItem, 'id
   if (!Array.isArray(helpAreas) || !helpAreas.length || helpAreas.length > 4 || helpAreas.some(value => typeof value !== 'string' || !AREAS.has(value)) || new Set(helpAreas).size !== helpAreas.length || !helpAreas.includes(area)) return null;
   if (isInitiative && helpAreas.length !== 1) return null;
   return {
-    name, phone, email, description, ...(vkUrl ? { vkUrl } : {}),
+    name, phone, email, description,
+    ...(category === 'Хочу быть активистом' && typeof body.birthDate === 'string' ? { birthDate: body.birthDate } : {}),
+    ...(vkUrl ? { vkUrl } : {}),
     helpAreas,
     category: isCustom && customCategoryText ? `Свой: ${customCategoryText}` : category,
     isInitiative,
@@ -229,6 +232,9 @@ export function createPlatformApi(env: Environment) {
         const body = await readBody(request);
         if (!hasPrivacyAcknowledgement(body)) return send(response, 400, { error: PRIVACY_ACKNOWLEDGEMENT_ERROR });
         if (body.category === 'Есть своя инициатива' && body.directionTags === undefined && !isInitiativeDirection(body.direction)) return send(response, 400, { error: 'Укажи направление инициативы.' });
+        if (typeof body.category === 'string' && body.category.trim() === 'Хочу быть активистом' && !validBirthDate(body.birthDate)) {
+          return send(response, 400, { error: 'Укажи корректную дату рождения в анкете активиста.' });
+        }
         const form = normalizeForm(body);
         if (!form) return send(response, 400, { error: 'Проверьте поля заявки и выбранную область помощи.' });
         const supportId = typeof body.supportInitiativeId === 'string' ? body.supportInitiativeId : '';

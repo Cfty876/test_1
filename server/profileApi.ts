@@ -1,3 +1,4 @@
+import { validBirthDate } from '../src/utils/birthDate.ts';
 import { imageFormat } from './imageFormat.ts';
 import {dobroGuideImages} from './dobroGuideAssets.ts';
 import {canReviewAllApplications} from '../src/utils/permissions.ts';
@@ -35,6 +36,10 @@ export async function handleProfile(req:IncomingMessage,res:ServerResponse,env:E
  if(req.method==='GET'){const state=await readPlatformState(env);return reply(200,state.profiles.find(p=>p.login===user.login)||empty);}
  if(req.method!=='POST')return reply(405,{error:'Метод не поддерживается.'});
  const body=await h.readBody(req);
+ const requestedBirthDate = user.role === 'chairman' ? body.birthDate : undefined;
+ if (requestedBirthDate !== undefined && requestedBirthDate !== '' && !validBirthDate(requestedBirthDate)) {
+   return reply(400,{error:'Укажи корректную дату рождения или очисти поле.'});
+ }
  const phone=typeof body.phone==='string'?body.phone.trim():'';
  const email=typeof body.email==='string'?body.email.trim():'';
  let dobroUrl=typeof body.dobroUrl==='string'?body.dobroUrl.trim():'';
@@ -47,7 +52,8 @@ export async function handleProfile(req:IncomingMessage,res:ServerResponse,env:E
   if(user.role!=='admin'&&!state.accounts.some(a=>a.login===user.login&&a.salt===getSessionVersion(req,env)))return {state,result:{status:401,error:'Сеанс завершён.'}};
   const current=state.profiles.find(p=>p.login===user.login)||empty;
   if(body.version!==current.version)return {state,result:{status:409,error:'Профиль уже изменился. Закройте и откройте его заново перед сохранением.'}};
-  const profile:MemberProfile={login:user.login,phone,email,dobroUrl,avatar,version:current.version+1,updatedAt:new Date().toISOString()};
+  const birthDate = typeof requestedBirthDate === 'string' ? requestedBirthDate : current.birthDate;
+  const profile:MemberProfile={login:user.login,...(birthDate ? {birthDate} : {}),phone,email,dobroUrl,avatar,version:current.version+1,updatedAt:new Date().toISOString()};
   return {state:{...state,profiles:[profile,...state.profiles.filter(p=>p.login!==user.login)]},result:{status:200,profile}};
  },env);
  return reply(result.status,result.status===200?result.profile:{error:result.error});

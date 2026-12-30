@@ -14,3 +14,6 @@ dist
 *.test.tsx
 логотип.png
 cde29b3d-f410-4aa1-938c-6b8c6b27782a-nobg.svg
+
+# Consolidated local archives and Docker disks
+.local-project/

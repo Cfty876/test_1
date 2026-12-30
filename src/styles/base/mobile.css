@@ -1,7 +1,7 @@
 /* Dedicated phone interface and installable app shell. */
 .mobile-copy, .mobile-step-details, .mobile-bottom-nav { display: none; }
 .install-menu-button { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-top: 24px; padding: 10px 14px; border: 1px solid #e7d6db; border-radius: 10px; color: #c9001f; background: #fff; font-size: 13px; cursor: pointer; }
-.mobile-network-status { position: relative; top: auto; z-index: 0; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 16px; background: #fff3dc; color: #684708; font-size: 12px; line-height: 1.5; }
+.mobile-network-status { position: relative; top: auto; z-index: 0; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 16px; background: #eaf3ff; color: #164780; font-size: 12px; line-height: 1.5; }
 .install-sheet { position: relative; width: min(100%,440px); padding: 28px; border-radius: 20px; background: #fff; color: #171717; overflow-y: auto; max-height: calc(100dvh - 40px); }
 .install-sheet > img { border: 1px solid #eee; border-radius: 18px; }
 .install-sheet h2 { font-size: 25px; line-height: 1.2; font-weight: 750; letter-spacing: -.035em; margin: 18px 0 10px; }

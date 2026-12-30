@@ -25,6 +25,7 @@ import { platformRequest } from '../utils/platformApi.ts';
 import type { CreateAccessRequest, GeneratedAccessCredentials } from '../utils/accessCredentials.ts';
 
 export interface ApplicationItem {
+  birthDate?: string;
   directionTags?: string[];
   direction?: InitiativeDirection;
   vkUrl?: string;

@@ -25,3 +25,6 @@ data/platform-state.json
 # Database recovery copies and uploaded private report files
 data/backups/
 data/implementation-photos/
+
+# Consolidated local archives and Docker disks
+.local-project/

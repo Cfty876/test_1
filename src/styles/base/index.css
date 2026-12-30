@@ -85,7 +85,7 @@
 .art-note-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 9px; border-top: 1px solid #e5e5e5; color: #686868; font-size: 9px; }
 .art-index { position: absolute; bottom: 16px; left: 19px; color: #fff; font-size: 9px; letter-spacing: .12em; }
 .initiative-dialog-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 20px; background: #17171780; backdrop-filter: blur(4px); animation: page-enter .16s ease-out; }
-.initiative-dialog { position: fixed; inset: 0; margin: auto; width: min(calc(100% - 40px),600px); max-height: calc(100dvh - 40px); overflow-y: auto; padding: 36px; border: 1px solid #e8e4df; border-radius: 16px; background: #fff; box-shadow: 0 24px 80px #0003; overflow-wrap: anywhere; }
+.initiative-dialog { position: fixed; inset: 0; margin: auto; width: min(calc(100% - 40px),600px); max-height: calc(100dvh - 40px); overflow-y: auto; padding: 36px; border: 1px solid #e3e8f0; border-radius: 16px; background: #fff; box-shadow: 0 24px 80px #0003; overflow-wrap: anywhere; }
 .initiative-dialog::backdrop { background: #17171780; backdrop-filter: blur(4px); }
 .initiative-dialog-close { position: absolute; top: 13px; right: 13px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; color: #555; cursor: pointer; transition: background .16s, color .16s; }
 .initiative-dialog-area { display: inline-flex; padding: 5px 8px; border-radius: 4px; background: #fff0f2; color: #c90020; font-size: 11px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; max-width: calc(100% - 44px); }
@@ -159,10 +159,10 @@
   .art-sun { width: 150px; height: 150px; }
   .areas-heading-row > p { display: none; }
   .initiative-dialog { padding: 28px 22px 22px; border-radius: 22px; }
-  .area-clay { background: #fff0e8; border-color: #f6dfd1; }
+  .area-clay { background: #fff0f3; border-color: #f8dce3; }
   .area-sage { background: #edf7ef; border-color: #dcecdf; }
   .area-blue { background: #edf3ff; border-color: #dce6fb; }
-  .area-yellow { background: #fff8df; border-color: #f0e6bd; }
+  .area-yellow { background: #eaf3ff; border-color: #c4dcfa; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 24px; padding: 31px 0 25px; }
   .footer-about { grid-column: 1 / -1; }
   .footer-bottom { min-height: 60px; flex-wrap: wrap; justify-content: flex-start; padding: 12px 0; }
@@ -525,8 +525,8 @@ button:disabled, fieldset:disabled button { opacity: .45; cursor: not-allowed; }
 .journey-secondary:hover { background: #f7f7f7; border-color: #aaa; }
 .journey-danger { border-color: #e60023; color: #c40020; }
 .journey-badge { display: inline-flex; width: fit-content; align-items: center; border: 1px solid #dedede; border-radius: 99px; font-size: 12px; font-weight: 650; padding: 5px 10px; color: #555; background: #f6f6f6; white-space: nowrap; }
-.status-pending { color: #765600; background: #fff8df; border-color: #efdfab; }
-.status-needs_changes { color: #9b3800; background: #fff0e5; border-color: #f4cfb6; }
+.status-pending { color: #164780; background: #eaf3ff; border-color: #bbd8fa; }
+.status-needs_changes { color: #a30025; background: #fff0f3; border-color: #f6c6d1; }
 .status-accepted { color: #176442; background: #eaf7f0; border-color: #c3dfcf; }
 .status-rejected { color: #ae1431; background: #fff0f3; border-color: #efc4ce; }
 .journey-description { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
@@ -602,9 +602,9 @@ button:disabled, fieldset:disabled button { opacity: .45; cursor: not-allowed; }
 .implementation-card h3 { font-size: 21px; font-weight: 750; letter-spacing: -.025em; overflow-wrap: anywhere; line-height: 1.3; }
 .implementation-card-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
 .implementation-status { font-size: 11px; font-weight: 650; padding: 6px 9px; border-radius: 6px; background: #f2f2f2; color: #555; width: fit-content; }
-.implementation-active { background: #fff2e6; color: #88430b; }
+.implementation-active { background: #dfeeff; color: #164780; }
 .implementation-proposed { background: #f3efff; color: #5b4194; }
-.implementation-report_pending { background: #fff8dc; color: #775b0e; }
+.implementation-report_pending { background: #eaf3ff; color: #164780; }
 .implementation-completed { background: #e9f7ef; color: #216442; }
 .implementation-changes_requested, .implementation-cancelled { background: #fff0f3; color: #ad1732; }
 .implementation-scope, .implementation-owner { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; color: #666; font-size: 12px; overflow-wrap: anywhere; }
@@ -627,7 +627,7 @@ button:disabled, fieldset:disabled button { opacity: .45; cursor: not-allowed; }
 .implementation-notifications li, .author-notifications li { border-top: 1px solid #e9e1e3; padding-top: 12px; }
 .implementation-notifications p, .author-notifications p { font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
 .implementation-notifications time, .author-notifications time { display: block; margin-top: 5px; font-size: 11px; color: #666; }
-.initiative-like { display: inline-flex; align-items: center; justify-content: center; gap: 6px; position: absolute; right: 12px; bottom: 12px; min-height: 44px; min-width: 54px; padding: 6px 9px; border: 1px solid #6a4f221c; border-radius: 10px; background: #ffffffb8; color: #65574c; font-size: 12px; font-weight: 650; cursor: pointer; transition: color .15s, background .15s; font-variant-numeric: tabular-nums; touch-action: manipulation; }
+.initiative-like { display: inline-flex; align-items: center; justify-content: center; gap: 6px; position: absolute; right: 12px; bottom: 12px; min-height: 44px; min-width: 54px; padding: 6px 9px; border: 1px solid #143e741c; border-radius: 10px; background: #ffffffb8; color: #405672; font-size: 12px; font-weight: 650; cursor: pointer; transition: color .15s, background .15s; font-variant-numeric: tabular-nums; touch-action: manipulation; }
 .initiative-like[aria-pressed="true"] { color: #c50020; border-color: #f0b9c2; background: #fff3f5; }
 .initiative-like-detail { position: static; width: fit-content; margin-top: 16px; }
 .generated-access { display: grid; gap: 12px; padding: 16px; border: 1px solid #efccd3; border-radius: 12px; background: #fff8f9; }

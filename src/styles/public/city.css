@@ -489,13 +489,13 @@ html:has(.platform-topbar-home) { scrollbar-gutter: stable; }
   border-radius: 0;
   color: var(--ink);
   background: #fff;
-  box-shadow: -8px 0 30px #24170d12;
+  box-shadow: -8px 0 30px #102d5612;
   overscroll-behavior: contain;
   overflow: hidden;
 }
 .home-menu-dialog.modal-frame[open] { display: block; }
 .home-menu-dialog.modal-frame::backdrop {
-  background: #24170d22;
+  background: #102d5622;
   backdrop-filter: none;
 }
 .home-menu-surface {
