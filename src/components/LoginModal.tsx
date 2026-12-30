@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, KeyRound, UserRound } from 'lucide-react';
 import { CrossIcon } from './Icons.tsx';
 import { authenticate, type UserSession } from '../utils/auth.ts';
 import { clearRememberedPassword, loadRememberedPassword, saveRememberedPassword } from '../utils/rememberedCredentials.ts';
@@ -48,6 +48,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [capsLock, setCapsLock] = useState(false);
   const [error, setError] = useState('');
   const passwordEdited = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -57,6 +58,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     passwordEdited.current = false;
     setError('');
     setShowPassword(false);
+    setCapsLock(false);
     setPrivacyAcknowledged(false);
     let active = true;
     void loadRememberedPassword().then((savedPassword) => {
@@ -141,9 +143,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           <div className="login-intro">
             <h1 id="login-modal-title">Вход <span>в кабинет</span></h1>
             <p>Для председателей и команды Совета</p>
-            <img className="login-tram" alt="" width="768" height="259"
-              src="/brand/city-tram-768.webp"
-              srcSet="/brand/city-tram-768.webp 768w, /brand/city-tram-1536.webp 1536w"
+            <img className="login-dom-pervyh" alt="" width="768" height="256"
+              src="/brand/login-dom-pervyh-768.jpg"
+              srcSet="/brand/login-dom-pervyh-768.jpg 768w, /brand/login-dom-pervyh-1536.jpg 1536w"
               sizes="(max-width: 840px) min(100vw, 460px), min(56vw, 680px)" />
           </div>
           <div className="login-card">
@@ -155,7 +157,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             >
               Логин
             </label>
-            <input
+            <div className="login-identity">
+              <UserRound size={19} aria-hidden="true" />
+              <input
               id="login-input"
               name="username"
               type="text"
@@ -172,6 +176,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               placeholder="Введите логин"
               className="pervik-input login-input"
             />
+            </div>
           </div>
 
           <div>
@@ -182,8 +187,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({
               Пароль
             </label>
             <div className="login-password-field">
+              <KeyRound size={19} aria-hidden="true" />
               <input
                 id="password-input"
+                onKeyUp={event => setCapsLock(event.getModifierState('CapsLock'))}
+                onBlur={() => setCapsLock(false)}
                 name="password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
@@ -204,9 +212,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                 aria-pressed={showPassword}
               >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
+            {capsLock && <p className="login-caps" role="status">Включён Caps Lock</p>}
           </div>
 
           <label className="login-remember">

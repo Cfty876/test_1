@@ -1,3 +1,4 @@
+import { parseTags, recognizeTopic } from '../src/utils/movementDirections.ts';
 import { INITIATIVE_DIRECTIONS, isInitiativeDirection, directionCover } from '../src/utils/initiativeDirections.ts';
 import { getSnapshot, saveSnapshot, snapshotNotModified } from './snapshotCache.ts';
 import { sendJson, readJsonBody } from './httpSupport.ts';
@@ -42,6 +43,7 @@ function trackingHash(code: string): string {
 function trackedSummary(application: StoredApplication, notifications: PlatformNotification[] = []): TrackedApplication {
   return {
     id: application.id, status: application.status, category: application.category, direction: application.direction,
+    directionTags: application.directionTags,
     area: application.area || 'Мероприятия', description: application.description,
     helpAreas: application.helpAreas || [application.area || 'Мероприятия'],
     isInitiative: Boolean(application.isInitiative), version: application.version || 1,
@@ -87,8 +89,13 @@ function normalizeForm(body: Record<string, unknown>): Omit<ApplicationItem, 'id
   const category = typeof body.category === 'string' ? body.category.trim().slice(0, 120) : '';
   const customCategoryText = typeof body.customCategoryText === 'string' ? body.customCategoryText.trim().slice(0, 120) : '';
   const isInitiative = category === 'Есть своя инициатива';
-  if (isInitiative && !isInitiativeDirection(body.direction)) return null;
-  const selectedArea = isInitiative ? INITIATIVE_DIRECTIONS.find(item => item.id === body.direction)!.area : typeof body.helpArea === 'string' ? body.helpArea : '';
+  const tags = parseTags(body.directionTags, isInitiative);
+  if (body.directionTags !== undefined && (!tags || (!isInitiative && category !== 'Хочу быть активистом'))) return null;
+  const topics = (tags || []).map(recognizeTopic).filter(topic => topic !== undefined);
+  const direction = tags ? topics[0]?.section : body.direction;
+  if (isInitiative && !tags && !isInitiativeDirection(direction)) return null;
+  const selectedArea = tags ? topics[0]?.area ?? 'Мероприятия'
+    : isInitiative ? INITIATIVE_DIRECTIONS.find(item => item.id === direction)!.area : typeof body.helpArea === 'string' ? body.helpArea : '';
   const isCustom = category.includes('Свой вариант');
   const area = isInitiative || isCustom || category === 'Хочу помочь инициативе' || category === 'Хочу быть активистом' ? selectedArea
     : category.includes('Медиа') ? 'Медиа' : category.includes('IT') ? 'IT' : category.includes('Волонтёр') ? 'Волонтёрство' : 'Мероприятия';
@@ -97,7 +104,8 @@ function normalizeForm(body: Record<string, unknown>): Omit<ApplicationItem, 'id
   if ((isInitiative || category === 'Хочу быть активистом' || category === 'Хочу помочь инициативе' || category.includes('Свой вариант')) && !AREAS.has(area)) return null;
   if (category.includes('Свой вариант') && !customCategoryText) return null;
   if (!/^[+\d\s().-]+$/u.test(phone) || phone.replace(/\D/g, '').length < 10 || phone.replace(/\D/g, '').length > 15) return null;
-  const helpAreas = isInitiative || body.helpAreas === undefined ? [area] : body.helpAreas;
+  const helpAreas = tags ? [...new Set([area, ...topics.map(topic => topic.area)])]
+    : isInitiative || body.helpAreas === undefined ? [area] : body.helpAreas;
   if (!Array.isArray(helpAreas) || !helpAreas.length || helpAreas.length > 4 || helpAreas.some(value => typeof value !== 'string' || !AREAS.has(value)) || new Set(helpAreas).size !== helpAreas.length || !helpAreas.includes(area)) return null;
   if (isInitiative && helpAreas.length !== 1) return null;
   return {
@@ -105,7 +113,8 @@ function normalizeForm(body: Record<string, unknown>): Omit<ApplicationItem, 'id
     helpAreas,
     category: isCustom && customCategoryText ? `Свой: ${customCategoryText}` : category,
     isInitiative,
-    ...(isInitiative && isInitiativeDirection(body.direction) ? { direction: body.direction } : {}),
+    ...(tags ? { directionTags: tags } : {}),
+    ...(isInitiative && isInitiativeDirection(direction) ? { direction } : {}),
     area: AREAS.has(area) ? area : 'Мероприятия',
   };
 }
@@ -123,6 +132,7 @@ function buildMember(application: ApplicationItem, organization?: string): BaseM
     id: `base-${application.id}`,
     name: application.name,
     roleInfo: `${application.category} · Екатеринбург`,
+    directionTags: application.directionTags,
     category: categoryFor(application),
     helpAreas: application.helpAreas || [application.area || 'Мероприятия'],
     isInitiative: Boolean(application.isInitiative),
@@ -218,7 +228,7 @@ export function createPlatformApi(env: Environment) {
       if (route === '/applications' && method === 'POST') {
         const body = await readBody(request);
         if (!hasPrivacyAcknowledgement(body)) return send(response, 400, { error: PRIVACY_ACKNOWLEDGEMENT_ERROR });
-        if (body.category === 'Есть своя инициатива' && !isInitiativeDirection(body.direction)) return send(response, 400, { error: 'Выберите направление инициативы. Если форма открыта давно, обновите страницу — введённый черновик сохранён.' });
+        if (body.category === 'Есть своя инициатива' && body.directionTags === undefined && !isInitiativeDirection(body.direction)) return send(response, 400, { error: 'Укажи направление инициативы.' });
         const form = normalizeForm(body);
         if (!form) return send(response, 400, { error: 'Проверьте поля заявки и выбранную область помощи.' });
         const supportId = typeof body.supportInitiativeId === 'string' ? body.supportInitiativeId : '';
@@ -284,8 +294,14 @@ export function createPlatformApi(env: Environment) {
           if (body.version !== (target.version || 1)) return { state, result: { error: 'Заявка уже изменилась. Обновите статус перед действием.', status: 409 } };
           if ((action === 'revise' && target.status !== 'needs_changes') || (action === 'withdraw' && target.status !== 'pending' && target.status !== 'needs_changes')) return { state, result: { error: 'Это действие больше недоступно. Обновите статус заявки.', status: 409 } };
           const status = action === 'revise' ? 'pending' : 'withdrawn';
+          const revisedTags = action === 'revise' && target.isInitiative && body.directionTags !== undefined
+            ? parseTags(body.directionTags, true) : undefined;
+          if (revisedTags === null) return { state, result: { status: 400, error: 'Укажи одно направление инициативы.' } };
+          const revisedTopic = revisedTags && recognizeTopic(revisedTags[0]);
+          const revisedArea = revisedTopic?.area ?? 'Мероприятия';
           const updated: StoredApplication = {
             ...target, status, ...(action === 'revise' ? { description, ...(target.isInitiative && isInitiativeDirection(body.direction) ? { direction: body.direction } : {}) } : {}),
+            ...(revisedTags ? { directionTags: revisedTags, direction: revisedTopic?.section, area: revisedArea, helpAreas: [revisedArea] } : {}),
             version: (target.version || 1) + 1, updatedAt: new Date().toISOString(),
             history: [...(target.history || []), journeyEvent(status, 'participant', action === 'revise' ? 'Автор дополнил описание и отправил заявку на повторное рассмотрение.' : 'Автор отозвал заявку.')],
           };

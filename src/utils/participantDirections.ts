@@ -1,3 +1,4 @@
+import { recognizeTopic } from './movementDirections.ts';
 import { INITIATIVE_DIRECTIONS } from './initiativeDirections.ts';
 
 export const ACTIVIST_DIRECTIONS = [
@@ -8,7 +9,7 @@ export const ACTIVIST_DIRECTIONS = [
 ] as const;
 export type DirectionKind = 'initiative' | 'activist';
 export interface DirectionOption { id: string; label: string; description: string }
-export interface DirectionRecord { direction?: string; helpAreas?: readonly string[]; area?: string; helpArea?: string; category?: string }
+export interface DirectionRecord { directionTags?: readonly string[]; direction?: string; helpAreas?: readonly string[]; area?: string; helpArea?: string; category?: string }
 export function directionOptions(kind: DirectionKind): readonly DirectionOption[] { return kind === 'initiative' ? INITIATIVE_DIRECTIONS : ACTIVIST_DIRECTIONS; }
 /** Explicit multi-selection is authoritative; the old primary category can be stale. */
 export function activistDirections(record: DirectionRecord): string[] {
@@ -19,6 +20,14 @@ export function activistDirections(record: DirectionRecord): string[] {
   return fallback ? [fallback] : [];
 }
 export function directionEntries(record: DirectionRecord, kind: DirectionKind): readonly DirectionOption[] {
+  if (record.directionTags?.length) {
+    const groups = new Map<string, string[]>();
+    for (const tag of record.directionTags) {
+      const label = recognizeTopic(tag)?.label || 'Своё направление';
+      groups.set(label, [...(groups.get(label) || []), tag]);
+    }
+    return [...groups].map(([label, words]) => ({ id: label, label, description: words.join(', ') }));
+  }
   const ids = kind === 'initiative' ? [record.direction] : activistDirections(record);
   const entries = directionOptions(kind).filter(item => ids.includes(item.id));
   return entries.length ? entries : [{ id: 'unspecified', label: kind === 'initiative' ? 'Направление уточняется' : 'Направления не указаны', description: 'Требует уточнения у участника' }];

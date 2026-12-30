@@ -17,6 +17,7 @@ export interface ApplicationEvent {
 
 export interface ApplicationReceipt { id: string; code: string }
 export interface TrackedApplication {
+  directionTags?: string[];
   direction?: InitiativeDirection;
   id: string;
   status: ApplicationStatus;

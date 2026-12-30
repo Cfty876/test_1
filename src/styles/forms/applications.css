@@ -1,0 +1,151 @@
+.city-application.platform-form-wrap {
+  width: var(--city-width);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 58px) 0 max(48px, env(safe-area-inset-bottom, 0px));
+}
+.city-application .platform-form-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(470px, 52%);
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.city-application .application-form-heading {
+  position: sticky;
+  top: calc(var(--topbar-height) + 56px);
+  margin: 0;
+}
+.platform-shell .city-application .application-form-heading h1 {
+  margin: 0;
+  font: 700 clamp(38px, 4.65vw, 64px)/1.08 var(--font-display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.application-form-heading h1 span { display: block; color: var(--red); }
+.application-form-heading p {
+  margin: 16px 0 0;
+  color: var(--muted-ink);
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.45;
+  max-width: 39ch;
+  text-wrap: pretty;
+}
+.application-form-heading img { display: block; width: 100%; height: auto; margin: 44px auto 0; }
+.application-sheet {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: clamp(24px, 2.6vw, 38px);
+  border-radius: 26px;
+  box-shadow: 0 12px 40px #17171b0a;
+}
+.city-application .submission-switch { background: var(--wash); border-radius: 18px; padding: 5px; }
+.city-application .submission-switch a { border-radius: 14px; gap: 7px; color: var(--muted-ink); font-size: 15px; }
+.city-application .submission-switch a[aria-current] { color: #b90024; background: white; box-shadow: 0 2px 8px #19192613; }
+.city-application .application-sheet .application-form-fields label[for] { color: var(--ink); font-size: 15px; font-weight: 600; }
+.city-application .application-form-fields .pervik-input {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 15px;
+  padding: 12px 15px;
+}
+.city-application .pervik-input:not([aria-invalid=true]) { border-color: #dcdce1; background: var(--wash); }
+.city-application .pervik-input:not([aria-invalid=true]):focus { background: white; border-color: var(--red); box-shadow: 0 0 0 3px var(--tint); }
+.city-application .application-form-fields textarea.pervik-input { min-height: 132px; display: block; }
+#description-count { display: block; margin-top: 5px; text-align: right; color: var(--muted-ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.city-application .platform-form-card .contact-heading {
+  border-top: 1px dashed #d5d5da;
+  padding-top: 22px;
+  margin: 0 0 -4px;
+  font: 700 21px/1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+.topic-input label span { float: right; color: var(--muted-ink); font-size: 13px; font-weight: 400; }
+.topic-input p { font-size: 14px; line-height: 1.45; color: var(--muted-ink); margin: 0 0 12px; }
+.topic-input ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 12px; list-style: none; }
+.topic-input li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 0 6px 13px;
+  border-radius: 16px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.topic-input li small { display: block; font-size: 12px; color: #a00021; font-weight: 400; }
+.topic-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.topic-line input { flex: 1 1 0; }
+.city-application .topic-input button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  color: #b90024;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+.city-application .topic-line button { width: 52px; height: 52px; background: var(--red); color: white; }
+.city-application .topic-line button:disabled { background: var(--wash); color: var(--muted-ink); opacity: 1; cursor: default; }
+#topic-match { margin: 7px 0 0; color: #ad0022; }
+#topic-match:empty { margin: 0; }
+.city-application .privacy-acknowledgement { margin: 0; }
+.city-application .privacy-acknowledgement summary { margin-left: 32px; min-height: 44px; padding-block: 11px; color: var(--muted-ink); cursor: pointer; }
+.city-application .application-form-fields > button.city-submit[type=submit] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 54px;
+  margin-top: -12px;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 20px;
+  background: var(--red);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.city-application .application-draft-note { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; border: 0; margin: 10px 0 0; padding: 0; }
+.city-application .application-draft-note :is(button,p) { font-size: inherit; margin: 0; }
+.city-application .application-draft-note button { min-height: 44px; }
+@media (max-width: 900px) {
+  .city-application .platform-form-card { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 560px; margin-inline: auto; }
+  .city-application .application-form-heading { position: static; }
+  .platform-shell .city-application .application-form-heading h1 { font-size: clamp(23px, 7vw, 38px); }
+  .application-form-heading h1 span { display: inline; }
+  .application-form-heading p { max-width: none; margin-top: 8px; font-size: 15px; }
+  .application-form-heading img { margin-top: 14px; max-height: 15svh; object-fit: contain; }
+  .application-sheet { padding: 0; border: 0; box-shadow: none; }
+  .city-application .application-form-fields { gap: 16px; }
+  .city-application .submission-switch { margin-bottom: 18px; }
+  .city-application .submission-switch a { font-size: 14px; padding-inline: 4px; }
+}
+@media (max-width: 370px) {
+  .city-application .submission-switch svg { display: none; }
+}
+@media (max-height: 540px) {
+  .city-application .application-form-heading { position: static; }
+  .application-form-heading img { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .city-application .application-form-heading, .application-sheet { animation: landing-in .4s var(--turn) backwards; }
+  .city-application :is(button, .submission-switch a) { transition: scale .22s var(--turn), background-color .18s; }
+  .city-application :is(button:enabled, .submission-switch a):active { scale: .97; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .city-application .application-form-fields > button.city-submit[type=submit]:enabled:hover,
+  .city-application .topic-line button:enabled:hover { background: var(--active-red); }
+  .topic-input li button:hover { background: #ffdce3; }
+}

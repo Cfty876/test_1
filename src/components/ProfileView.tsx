@@ -10,7 +10,7 @@ import type {UserSession} from '../utils/auth.ts';
 import type {MemberProfile} from '../utils/profile.ts';
 import {platformRequest} from '../utils/platformApi.ts';
 import {compressAvatar} from '../utils/avatar.ts';
-import '../profile.css';
+import '../styles/workspace/profile.css';
 export function ProfileView({user,initial,onClose,onSaved}:{user:UserSession;initial:MemberProfile;onClose:()=>void;onSaved:(p:MemberProfile)=>void}){
  const [pendingPhoto,setPendingPhoto]=useState<File|null>(null);
  const [profile,setProfile]=useState(()=>({...initial,phone:initial.phone && russianPhoneDigits(initial.phone).length===10 ? formatRussianPhone(initial.phone):initial.phone}));const [busy,setBusy]=useState(false);const [processing,setProcessing]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');

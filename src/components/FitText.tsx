@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import '../fit-text.css';
+import '../styles/base/fit-text.css';
 
 /** Display only: account names remain complete in storage, accessible labels and tooltips. */
 export function FitText({ text, name = false, minSize = 12 }: { text: string; name?: boolean; minSize?: number }) {

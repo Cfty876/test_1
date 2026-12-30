@@ -1,3 +1,7 @@
+import { ArrowRight, Lightbulb, Users } from 'lucide-react';
+import { DirectionInput } from './DirectionInput.tsx';
+import { parseTags, tagKey } from '../utils/movementDirections.ts';
+import { INITIATIVE_DIRECTIONS } from '../utils/initiativeDirections.ts';
 import { DirectionPicker } from './DirectionControls.tsx';
 import { ACTIVIST_DIRECTIONS } from '../utils/participantDirections.ts';
 import type { InitiativeDirection } from '../utils/initiativeDirections.ts';
@@ -17,6 +21,8 @@ export type { HelpArea } from '../utils/auth.ts';
 
 export interface ApplicationFormData {
   direction?: InitiativeDirection;
+  directionTags?: string[];
+  directionText?: string;
   name: string;
   category: string;
   customCategoryText?: string;
@@ -70,6 +76,8 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   const defaultData: ApplicationFormData = {
     name: '',
     direction: initialDirection,
+    directionText: INITIATIVE_DIRECTIONS.find(item => item.id === initialDirection)?.label || '',
+    directionTags: [],
     category: initialInitiative ? 'Хочу помочь инициативе' : mode === 'initiative' ? 'Есть своя инициатива' : 'Хочу быть активистом',
     customCategoryText: '',
     helpArea: initialHelpArea,
@@ -81,7 +89,16 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
     isInitiative: !initialInitiative && mode === 'initiative',
     participationRole: initialImplementation && initialImplementation.volunteerSlots > initialImplementation.volunteersAccepted ? 'volunteer' : 'activist',
   };
-  const [formData, setFormData] = useState<ApplicationFormData>(() => savedDraft ? { ...savedDraft.data, direction: initialDirection ?? (isInitiativeDirection(savedDraft.data.direction) ? savedDraft.data.direction : undefined), phone: savedDraft.data.phone ? formatRussianPhone(savedDraft.data.phone) : '' } : defaultData);
+  const [formData, setFormData] = useState<ApplicationFormData>(() => {
+    if (!savedDraft) return defaultData;
+    const data = savedDraft.data;
+    const direction = initialDirection ?? (isInitiativeDirection(data.direction) ? data.direction : undefined);
+    const previousLabel = INITIATIVE_DIRECTIONS.find(item => item.id === direction)?.label || '';
+    const previousTags = ACTIVIST_DIRECTIONS.filter(item => data.helpAreas?.includes(item.id)).map(item => item.label);
+    return { ...data, direction, phone: data.phone ? formatRussianPhone(data.phone) : '',
+      directionText: initialDirection && initialDirection !== data.direction ? previousLabel : data.directionText ?? previousLabel,
+      directionTags: data.directionTags ?? (mode === 'activist' && !initialInitiative ? previousTags : []) };
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [directionError, setDirectionError] = useState(false);
@@ -89,7 +106,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   useEffect(() => { setPrivacyAcknowledged(false); }, [context]);
   const submission = useRef(savedDraft?.submission || { fingerprint: '', id: '', code: '' });
   const submitted = useRef(false);
-  const hasDraft = [formData.name, formData.description, formData.phone, formData.email, formData.vkUrl, formData.customCategoryText].some(value => value?.trim())
+  const hasDraft = Boolean(formData.directionTags?.length) || formData.directionText !== defaultData.directionText || [formData.name, formData.description, formData.phone, formData.email, formData.vkUrl, formData.customCategoryText].some(value => value?.trim())
     || (formData.isInitiative ? formData.direction !== initialDirection : Boolean(formData.helpAreas?.length));
   useEffect(() => {
     if (submitted.current) return;
@@ -103,13 +120,22 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
 
   const isCustomOption = formData.category === 'Свой вариант (указать область)';
   const isInitiativeOption = formData.category === 'Есть своя инициатива';
-  const showAreaSelector = !isInitiativeOption;
+  const scene = isInitiativeOption ? 'login-pond' : 'city-centre';
+  const extension = isInitiativeOption ? 'jpg' : 'webp';
   const isActivist = !isInitiativeOption && !isSupport;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
-    if (!isInitiativeOption && !formData.helpAreas?.length) { setDirectionError(true); setSubmitError(''); document.querySelector<HTMLInputElement>('[data-direction-picker=activist] input')?.focus(); return; }
+    const { directionText = '', directionTags = [], ...fields } = formData;
+    const words = isInitiativeOption ? [] : [...directionTags];
+    if (directionText.trim() && !words.some(word => tagKey(word).replaceAll(' ', '') === tagKey(directionText).replaceAll(' ', ''))) words.push(directionText);
+    const tags = isSupport ? undefined : parseTags(words, isInitiativeOption);
+    if (tags === null) {
+      const field = document.getElementById('topic-name') as HTMLInputElement | null;
+      field?.setCustomValidity('Напиши направление словами.'); field?.reportValidity(); return;
+    }
+    if (isSupport && !formData.helpAreas?.length) { setDirectionError(true); setSubmitError(''); document.querySelector<HTMLInputElement>('[data-direction-picker=activist] input')?.focus(); return; }
     const invalidText = !formData.name.trim() ? 'form-name' : !formData.description.trim() ? 'form-description' : '';
     if (invalidText) {
       const field = document.getElementById(invalidText) as HTMLInputElement | HTMLTextAreaElement | null;
@@ -135,7 +161,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
     setSubmitError('');
     setIsSubmitting(true);
     try {
-      const payload = { ...formData, direction: isInitiativeOption ? formData.direction : undefined, helpAreas: !isInitiativeOption ? (formData.helpAreas?.length ? formData.helpAreas : [formData.helpArea!]) : [formData.helpArea!], customCategoryText: isCustomOption ? formData.customCategoryText : undefined, participationRole: isSupport && initialImplementation ? formData.participationRole : undefined, ...(isSupport ? { supportInitiativeId: initialInitiative!.id, ...(initialImplementation ? { supportImplementationId: initialImplementation.id } : {}) } : {}) };
+      const payload = { ...fields, directionTags: tags, direction: undefined, helpAreas: !isInitiativeOption ? (formData.helpAreas?.length ? formData.helpAreas : [formData.helpArea!]) : [formData.helpArea!], customCategoryText: isCustomOption ? formData.customCategoryText : undefined, participationRole: isSupport && initialImplementation ? formData.participationRole : undefined, ...(isSupport ? { supportInitiativeId: initialInitiative!.id, ...(initialImplementation ? { supportImplementationId: initialImplementation.id } : {}) } : {}) };
       const fingerprint = JSON.stringify(payload);
       if (submission.current.fingerprint !== fingerprint) submission.current = { fingerprint, id: crypto.randomUUID(), code: createTrackingCode() };
       try { sessionStorage.setItem(`${DRAFT_KEY}:${context}`, JSON.stringify({ context, data: formData, submission: submission.current })); } catch { /* In-memory retry remains available. */ }
@@ -148,38 +174,24 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
   };
 
   return (
-    <div className="platform-form-wrap flex-1 flex flex-col justify-center items-center px-4 py-8 sm:py-12">
-      <main data-validation-scope className="platform-form-card w-full max-w-[560px] bg-[#FFFFFF] rounded-[16px] border border-[#E8EAEE] p-6 sm:p-8 shadow-sm text-left">
+    <div className="platform-form-wrap city-application">
+      <main data-validation-scope className="platform-form-card">
         <header className="application-form-heading">
-          <h1>{isInitiativeOption ? 'Твоя идея' : isSupport ? 'Помочь проекту' : 'Стать активистом'}</h1>
+          <h1>{isInitiativeOption ? <>Твоя <span>идея</span></> : isSupport ? <>Помочь <span>проекту</span></> : <>Стать <span>активистом</span></>}</h1>
+          <p>{isInitiativeOption ? 'Расскажи, что хочешь изменить в Екатеринбурге и кому это поможет.' : isSupport ? 'Расскажи команде, чем ты можешь помочь.' : 'Расскажи о своих интересах, чтобы команда могла пригласить тебя в проект.'}</p>
+          <img alt="" width="768" height="256" src={`/brand/${scene}-768.${extension}`}
+            srcSet={`/brand/${scene}-768.${extension} 768w, /brand/${scene}-1536.${extension} 1536w`}
+            sizes="(max-width: 900px) min(100vw, 560px), min(44vw, 560px)" />
         </header>
+        <div className="application-sheet">
         {!isSupport && <nav className="submission-switch" aria-label="Выбор формы">
-          <a href="/?view=form&kind=initiative" aria-current={isInitiativeOption ? 'page' : undefined}>Инициатива</a>
-          <a href="/?view=form&kind=activist" aria-current={isActivist ? 'page' : undefined}>Активист</a>
+          <a href="/?view=form&kind=initiative" aria-current={isInitiativeOption ? 'page' : undefined}><Lightbulb size={18} aria-hidden="true" />Инициатива</a>
+          <a href="/?view=form&kind=activist" aria-current={isActivist ? 'page' : undefined}><Users size={18} aria-hidden="true" />Активист</a>
         </nav>}
         <form onSubmit={handleSubmit} className="application-form">
           {isSupport && <div className="application-support-context"><strong>{initialInitiative!.title}</strong><p>{initialImplementation ? `${initialImplementation.organization} · ответственный ${initialImplementation.ownerName}` : 'Отклик получит команда проекта.'}</p></div>}
           <fieldset disabled={isSubmitting} className="application-form-fields">
           <legend className="sr-only">Данные заявки</legend>
-          {/* Имя */}
-          <div>
-            <label htmlFor="form-name" className="block text-[13px] font-medium text-[#0F1115] mb-1.5">
-              ФИО
-            </label>
-            <input
-              id="form-name"
-              type="text"
-              required
-              maxLength={120}
-              autoComplete="name"
-              placeholder="Фамилия Имя Отчество"
-              value={formData.name}
-              onChange={(e) => { e.target.setCustomValidity(''); setFormData({ ...formData, name: e.target.value }); }}
-              className="pervik-input"
-            />
-          </div>
-
-
           {isSupport && initialImplementation && <div><label htmlFor="event-participation-role" className="block text-[13px] font-medium mb-1.5">Твоя роль</label><select id="event-participation-role" className="pervik-input" required value={formData.participationRole} onChange={(event) => setFormData({ ...formData, participationRole: event.target.value as ParticipationRole })}><option value="activist" disabled={initialImplementation.activistSlots <= initialImplementation.activistsAccepted}>Активист · свободно {Math.max(0, initialImplementation.activistSlots - initialImplementation.activistsAccepted)}</option><option value="volunteer" disabled={initialImplementation.volunteerSlots <= initialImplementation.volunteersAccepted}>Волонтёр · свободно {Math.max(0, initialImplementation.volunteerSlots - initialImplementation.volunteersAccepted)}</option></select></div>}
 
           {/* Свой текст, если выбран «Свой вариант» */}
@@ -201,8 +213,9 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
             </div>
           )}
 
-          {isInitiativeOption && <DirectionPicker kind="initiative" selected={formData.direction ? [formData.direction] : []} onChange={values => setFormData(data => ({ ...data, direction: values[0] as InitiativeDirection }))} />}
-          {showAreaSelector && <DirectionPicker kind="activist" selected={formData.helpAreas || []} error={directionError && !formData.helpAreas?.length} onChange={values => { setDirectionError(false); setFormData(data => ({ ...data, helpAreas: values as HelpArea[], helpArea: (values[0] || data.helpArea) as HelpArea })); }} />}
+          {!isSupport && <DirectionInput single={isInitiativeOption} tags={formData.directionTags || []} text={formData.directionText || ''}
+            onChange={(directionTags, directionText) => setFormData(data => ({ ...data, directionTags, directionText }))} />}
+          {isSupport && <DirectionPicker kind="activist" selected={formData.helpAreas || []} error={directionError && !formData.helpAreas?.length} onChange={values => { setDirectionError(false); setFormData(data => ({ ...data, helpAreas: values as HelpArea[], helpArea: (values[0] || data.helpArea) as HelpArea })); }} />}
 
           {/* Описание */}
           <div>
@@ -211,6 +224,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
             </label>
             <textarea
               id="form-description"
+              aria-describedby="description-count"
               required
               maxLength={5000}
               rows={3}
@@ -223,9 +237,30 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
               onChange={(e) => { e.target.setCustomValidity(''); setFormData({ ...formData, description: e.target.value }); }}
               className="pervik-input resize-y min-h-[90px]"
             />
+            <span id="description-count">{formData.description.length} / 5000</span>
           </div>
 
           {/* Телефон и Email */}
+          <h2 className="contact-heading">Контакты</h2>
+          {/* Имя */}
+          <div>
+            <label htmlFor="form-name" className="block text-[13px] font-medium text-[#0F1115] mb-1.5">
+              ФИО
+            </label>
+            <input
+              id="form-name"
+              type="text"
+              required
+              maxLength={120}
+              autoComplete="name"
+              placeholder="Фамилия Имя Отчество"
+              value={formData.name}
+              onChange={(e) => { e.target.setCustomValidity(''); setFormData({ ...formData, name: e.target.value }); }}
+              className="pervik-input"
+            />
+          </div>
+
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label htmlFor="form-phone" className="block text-[13px] font-medium text-[#0F1115] mb-1.5">
@@ -273,9 +308,10 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 rounded-[10px] bg-[#E60023] hover:bg-[#CC001F] text-white font-semibold text-[15px] transition-all shadow-sm active:scale-[0.99] cursor-pointer mt-2"
+            className="city-submit"
           >
             {isSubmitting ? 'Отправляем…' : isInitiativeOption ? 'Отправить идею' : isSupport ? 'Отправить отклик' : 'Отправить анкету'}
+            <ArrowRight size={22} aria-hidden="true" />
           </button>
           </fieldset>
           {submitError && <p className="inline-error" role="alert">{submitError}</p>}
@@ -292,6 +328,7 @@ export const ApplicationFormView: React.FC<ApplicationFormViewProps> = ({
           }}>Очистить</button>
         </div>}
 
+        </div>
       </main>
     </div>
   );

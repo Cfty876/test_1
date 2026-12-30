@@ -1,6 +1,6 @@
 import { CouncilNavigation } from './CouncilNavigation.tsx';
 import { FitText } from './FitText.tsx';
-import '../school.css';
+import '../styles/workspace/school.css';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDownLeft, ArrowRight, CalendarDays, Check, ChevronRight, CircleHelp, Flag, Home, Radio, Trophy, Users, X } from 'lucide-react';
 import type { DashboardViewProps } from './DashboardView.tsx';

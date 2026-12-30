@@ -1,23 +1,24 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
-import './index.css';
-import './mobile.css';
-import './experience.css';
-import './participation.css';
-import './typography.css';
-import './admin.css';
-import './member.css';
-import './forms-feedback.css';
+import './styles/base/index.css';
+import './styles/base/mobile.css';
+import './styles/base/experience.css';
+import './styles/forms/participation.css';
+import './styles/base/typography.css';
+import './styles/workspace/admin.css';
+import './styles/workspace/member.css';
+import './styles/forms/forms-feedback.css';
 import { MobileAppProvider } from './components/InstallApp.tsx';
 import { registerServiceWorker } from './utils/registerServiceWorker.ts';
 import { SiteAccessGate } from './components/SiteAccessGate.tsx';
-import './council-workspace.css';
-import './maintenance.css';
-import './journey.css';
-import './directions.css';
-import './city.css';
-import './landing.css';
-import './login.css';
+import './styles/workspace/council-workspace.css';
+import './styles/system/maintenance.css';
+import './styles/public/journey.css';
+import './styles/public/directions.css';
+import './styles/public/city.css';
+import './styles/public/landing.css';
+import './styles/forms/login.css';
+import './styles/forms/applications.css';
 
 // A native dialog may mark its first button as focus-visible even after a tap.
 // Track actual input rather than screen width so a phone keyboard still works.
