@@ -1,5 +1,5 @@
 /* Only public static files are cached. API responses and personal data stay online. */
-const CACHE = 'pervik-static-v4';
+const CACHE = 'pervik-static-v5';
 const OFFLINE = '/offline.html';
 const STATIC = [OFFLINE, '/fonts/Pervye_Book.woff', '/fonts/Pervye_Extended-Bold.woff', '/app/icon-192.png', '/app/icon-512.png', '/app/apple-touch-icon.png'];
 

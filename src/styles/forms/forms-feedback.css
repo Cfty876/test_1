@@ -19,10 +19,14 @@
 .platform-shell .platform-toast > button:hover { background: #f0f0ed; }
 .platform-shell .platform-toast > button:focus-visible { outline: 2px solid #bd0025; outline-offset: 2px; }
 .platform-shell .recovery-page { width: min(1120px,calc(100% - 64px)); min-height: calc(100svh - 96px); margin: auto; padding: 64px 0; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(28px,5vw,80px); }
-.platform-shell .recovery-code { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 32px; align-self: stretch; min-height: 340px; max-height: 480px; padding: 32px 24px; border-radius: 24px; background: #df002b; color: #fff; font: 700 clamp(84px,11vw,156px)/1 var(--font-display); letter-spacing: -.055em; }
-.platform-shell .recovery-code span { font: 400 16px/1.5 var(--font-text); letter-spacing: 0; text-align: center; }
+.platform-shell .recovery-code {
+  display:flex; align-items:center; justify-content:center; padding: .65em 0;
+  color:#df002b; font:700 clamp(72px,10vw,128px)/1 var(--font-display);
+  border-radius:32px; background:radial-gradient(circle,#fff 10%,#fff0f2);
+}
+.platform-shell .recovery-code svg { width:.95em; height:.95em; transform:rotate(12deg); }
 .platform-shell .recovery-copy { min-width: 0; }
-.platform-shell .recovery-label { margin-bottom: 16px; font-size: 14px; color: #aa0021; }
+.platform-shell .recovery-label { display:inline-block; padding:9px 15px; border-radius:99px; background:#fff0f2; margin-bottom:16px; font-size:14px; color:#aa0021; }
 .platform-shell .recovery-copy h1 { font-size: clamp(27px,3.3vw,44px); line-height: 1.22; margin: 0 0 20px; }
 .platform-shell .recovery-copy > p:not(.recovery-label) { font-size: 17px; line-height: 1.7; color: #56565d; max-width: 44ch; }
 .platform-shell .recovery-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 32px; }
@@ -32,13 +36,17 @@
 .platform-shell .recovery-actions a:not(.recovery-primary):hover { background: #f0f0ed; }
 .platform-shell .recovery-actions a:focus-visible { outline: 3px solid #9e0020; outline-offset: 4px; }
 @media(max-width:700px) {
-  .platform-shell .recovery-page { width: calc(100% - 32px); min-height: auto; grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
-  .platform-shell .recovery-code { min-height: 230px; max-height: none; gap: 16px; border-radius: 20px; font-size: 112px; }
-  .platform-shell .recovery-code span { font-size: 14px; }
-  .platform-shell .recovery-copy h1 { font-size: 28px; }
-  .platform-shell .recovery-copy > p:not(.recovery-label) { font-size: 16px; }
-  .platform-shell .recovery-actions { align-items: stretch; margin-top: 24px; }
-  .platform-shell .recovery-actions a { justify-content: center; gap: 12px; width: 100%; }
+  .platform-shell .recovery-page {
+    width:min(440px,calc(100% - 40px)); min-height:auto; grid-template-columns:minmax(0,1fr);
+    gap:22px; text-align:center; padding:24px 0 max(36px,env(safe-area-inset-bottom));
+  }
+  .platform-shell .recovery-code { font-size:clamp(58px,19vw,96px); padding:.45em 0; border-radius:24px; }
+  .platform-shell .recovery-label { margin-bottom:12px; padding:7px 12px; font-size:13px; }
+  .platform-shell .recovery-copy h1 { font-size:clamp(23px,6.8vw,32px); text-wrap:balance; margin-bottom:12px; }
+  .platform-shell .recovery-copy > p:not(.recovery-label) { font-size:16px; line-height:1.5; margin:auto; text-wrap:balance; }
+  .platform-shell .recovery-actions { align-items:stretch; margin-top:20px; gap:10px; }
+  .platform-shell .recovery-actions a { justify-content:center; gap:12px; width:100%; border-radius:14px; }
+  .platform-shell .recovery-actions a:not(.recovery-primary) { background:#f6f6f8; }
 }
 @media(prefers-reduced-motion:reduce) {
   .platform-shell .platform-toast { animation: none; }

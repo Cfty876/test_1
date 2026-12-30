@@ -1,18 +1,67 @@
-.maintenance-shell { min-height:100dvh; background:#fafaf8; color:#25262b; }
+.platform-shell.maintenance-shell { display:flex; flex-direction:column; min-height:100dvh; background:white; color:#25262b; }
 .maintenance-brand { display:flex; align-items:center; gap:20px; width:min(1120px,calc(100% - 48px)); margin:0 auto; padding:24px 0; border-bottom:1px solid #e6e6e1; }
 .maintenance-brand img { width:112px; height:56px; object-fit:contain; }
 .maintenance-brand>span { color:#686872; font-size:14px; }
-.maintenance-page { width:min(640px,calc(100% - 40px)); margin:auto; padding:56px 0; text-align:center; }
-.maintenance-mark { width:96px; height:96px; display:grid; place-items:center; margin:0 auto 28px; border-radius:24px; background:#df002b; color:#fff; }
-.maintenance-caption { display:block; margin-bottom:16px; font-size:14px; color:#a00020; }
-.platform-shell .maintenance-page h1 { font:700 clamp(29px,4vw,46px)/1.25 var(--font-display); letter-spacing:-.02em; margin:0 0 24px; }
-.maintenance-page>p { font:400 17px/1.8 var(--font-text); color:#60616a; white-space:pre-wrap; overflow-wrap:anywhere; }
-.maintenance-reassurance { display:flex; align-items:flex-start; gap:12px; padding:20px; margin:28px 0 16px; text-align:left; border:1px solid #e2e2dc; border-radius:14px; background:#fff; color:#62636c; font-size:14px; line-height:1.7; }
-.maintenance-reassurance svg { flex-shrink:0; margin-top:3px; color:#65666b; }
-.maintenance-retry { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 18px; font-size:15px; cursor:pointer; }
-.maintenance-retry:hover { background:#efefec; border-radius:10px; }
+.maintenance-page {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4%;
+  width:min(1120px,calc(100% - 64px)); margin:auto; padding:40px 0;
+}
+.maintenance-art { grid-area:1/2; width:100%; height:auto; }
+.maintenance-copy { min-width:0; grid-area:1/1; }
+.maintenance-copy.is-connecting { grid-column:1/-1; text-align:center; max-width:640px; margin:auto; }
+.maintenance-caption {
+  display:inline-flex; align-items:center; gap:9px; padding:9px 15px;
+  background:#fff0f2; color:#b00021; border-radius:99px; font-size:14px;
+}
+.platform-shell .maintenance-page h1 {
+  font:700 clamp(32px,4.35vw,56px)/1.12 var(--font-display);
+  letter-spacing:-.035em; margin:22px 0 18px; text-wrap:balance;
+}
+.maintenance-copy h1 span { color:#df002b; }
+.maintenance-copy>p { font:400 18px/1.6 var(--font-text); color:#54545e; white-space:pre-wrap; overflow-wrap:anywhere; }
+.maintenance-copy .maintenance-small { font-size:14px; margin-top:14px; color:#686872; }
+.maintenance-copy .maintenance-small[role=alert] { color:#ac0020; }
+.maintenance-retry {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px; margin-top:28px;
+  min-height:54px; padding:14px 24px; font-size:16px; border-radius:14px;
+  background:#df002b; color:white; cursor:pointer; transition:background .2s;
+}
+.maintenance-retry:hover { background:#bc0025; }
+.maintenance-footer { border-top:1px solid #e6e6e1; }
+@media(max-width:800px) {
+  .maintenance-page {
+    grid-template-columns:minmax(0,1fr); gap:8px; text-align:center;
+    width:min(440px,calc(100% - 40px)); padding:clamp(12px,3svh,32px) 0;
+  }
+  .maintenance-art { grid-area:auto; width:min(76%,29svh,260px); margin:auto; }
+  .maintenance-copy { grid-area:auto; }
+  .maintenance-caption { font-size:13px; padding:7px 12px; gap:7px; }
+  .platform-shell .maintenance-page h1 {
+    font-size:clamp(23px,6.8vw,34px); line-height:1.16; margin:15px 0 12px; overflow-wrap:anywhere;
+  }
+  .maintenance-copy h1 span { display:block; }
+  .maintenance-copy>p { font-size:16px; line-height:1.5; text-wrap:pretty; }
+  .maintenance-retry { width:100%; min-height:52px; margin-top:20px; }
+  .maintenance-shell .maintenance-footer {
+    flex-direction:column; gap:10px; text-align:center; padding-top:12px;
+    padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
+  }
+  .maintenance-footer>span { max-width:32ch; line-height:1.45; text-wrap:balance; }
+  .maintenance-footer button { order:-1; }
+  .maintenance-brand { justify-content:space-between; }
+  .maintenance-brand>span { text-align:right; text-wrap:balance; }
+}
 .maintenance-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; width:min(1120px,calc(100% - 48px)); padding:20px 0; margin:0 auto; color:#686872; font-size:13px; }
-.maintenance-footer button { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.maintenance-footer button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; padding:8px 16px; border:1px solid #e6e6eb; border-radius:99px;
+  background:#fafafc; color:#51515b; font:400 13px/1.35 var(--font-text); cursor:pointer;
+}
+.maintenance-footer button:hover { color:#b00021; border-color:#ffd1da; background:#fff5f6; }
+@media(prefers-reduced-motion:no-preference) {
+  .maintenance-caption .lucide-loader-circle { animation:maintenance-spin 1.4s linear infinite; }
+}
+@keyframes maintenance-spin { to { transform:rotate(360deg); } }
 .maintenance-shell :is(button,a):focus-visible { outline:3px solid #b00024; outline-offset:4px; }
 .maintenance-admin-banner { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 24px; background:#fff4cf; color:#574314; font:400 14px/1.6 var(--font-text); border-bottom:1px solid #dfcf96; }
 .maintenance-admin-banner>span { flex:1 1 400px; }
@@ -51,14 +100,10 @@
 .maintenance-history li { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:12px 0; border-top:1px solid #eeeeea; }
 .maintenance-history time { font-size:12px; color:#6a6a74; }
 @media(max-width:600px) {
-  .maintenance-brand,.maintenance-footer { width:calc(100% - 32px); gap:12px; padding-block:16px; }
-  .maintenance-brand img { width:92px; height:46px; }
+  .maintenance-brand,.maintenance-footer { width:calc(100% - 32px); gap:12px; padding-block:10px; }
+  .maintenance-brand img { width:84px; height:42px; }
   .maintenance-brand>span { font-size:12px; }
-  .maintenance-page { width:calc(100% - 40px); padding:36px 0; }
-  .maintenance-mark { width:80px; height:80px; border-radius:20px; margin-bottom:24px; }
-  .maintenance-page>p { font-size:16px; line-height:1.75; }
-  .maintenance-reassurance { padding:16px; font-size:13px; margin-top:24px; }
-  .maintenance-footer { padding-bottom:max(20px,env(safe-area-inset-bottom,0px)); font-size:12px; }
+  .maintenance-footer { font-size:12px; }
   .maintenance-admin-banner { padding:12px 16px; font-size:13px; }
   .maintenance-control { padding:16px; gap:10px; }
   .maintenance-control>div { flex-basis:calc(100% - 50px); }

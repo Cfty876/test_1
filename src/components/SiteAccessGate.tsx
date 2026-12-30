@@ -1,6 +1,6 @@
 import { subscribePlatformChanges } from '../utils/liveSync.ts';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, RefreshCw, LockKeyhole, WifiOff, LoaderCircle, Wrench } from 'lucide-react';
 import { DEFAULT_MAINTENANCE, type SiteStatus } from '../utils/siteStatus.ts';
 import { fetchApi } from '../utils/http.ts';
 import { useLiveRefresh } from '../utils/useLiveRefresh.ts';
@@ -45,15 +45,22 @@ export function SiteAccessGate({ children }: { children: ReactNode }) {
     <FormFeedback />
     <header className="maintenance-brand"><img src="/brand/ekb-council-logo.svg" alt="Совет Первых местного отделения города Екатеринбург" /><span>Первик · Екатеринбург</span></header>
     <main className="maintenance-page" aria-labelledby="maintenance-title">
-      <div className="maintenance-mark" aria-hidden="true"><Wrench size={48} strokeWidth={1.5} /></div>
-      <span className="maintenance-caption">{status ? 'Небольшая пауза для важного' : 'Подключаемся к платформе'}</span>
-      <h1 id="maintenance-title" ref={heading} tabIndex={-1}>{status ? 'Скоро снова в движении' : error ? 'Не удалось подключиться' : 'Проверяем доступ…'}</h1>
-      <p role={error && !status ? 'alert' : 'status'}>{status ? status.message : error || 'Это займёт несколько секунд.'}</p>
-      {status && <div className="maintenance-reassurance"><ShieldCheck size={20} aria-hidden="true" /><span>Сохранённые заявки, проекты и баллы остаются в базе. Страница откроется автоматически, когда работы закончатся.</span></div>}
-      <button className="maintenance-retry" type="button" onClick={() => { setError(''); void refresh().catch(() => setError('Сервер пока недоступен. Повторим подключение автоматически.')); }}><RefreshCw size={17} />Проверить доступ</button>
-      {status && error && <p className="maintenance-small" role="alert">{error}</p>}
+      {status && <img className="maintenance-art" src="/illustrations/maintenance.webp" width="1254" height="1254" alt="" />}
+      <div className={status ? 'maintenance-copy' : 'maintenance-copy is-connecting'}>
+        <span className="maintenance-caption">
+          {status ? <Wrench size={17} /> : error ? <WifiOff size={18} /> : <LoaderCircle size={18} />}
+          {status ? 'Технические работы' : error ? 'Нет связи с платформой' : 'Первик'}
+        </span>
+        <h1 id="maintenance-title" ref={heading} tabIndex={-1}>{status ? <>Обновляем <span>Первик</span></> : error ? 'Не удалось подключиться' : 'Проверяем доступ…'}</h1>
+        <p role={error && !status ? 'alert' : 'status'}>{status ? status.message : error || 'Это займёт несколько секунд.'}</p>
+        {(status || error) && <button className="maintenance-retry" type="button" onClick={() => {
+          setError('');
+          void refresh().catch(() => setError('Сервер пока недоступен. Повторим подключение автоматически.'));
+        }}><RefreshCw size={18} />{status ? 'Проверить доступ' : 'Попробовать снова'}</button>}
+        {status && error && <p className="maintenance-small" role="alert">{error}</p>}
+      </div>
     </main>
-    <footer className="maintenance-footer"><span>Совет Первых местного отделения города Екатеринбург</span><button type="button" onClick={() => setLoginOpen(true)}>Вход администратора<ArrowRight size={16} /></button></footer>
-    <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} onSuccess={session => { if (session.role === 'admin') { setLoginOpen(false); void refresh().catch(() => setError('Не удалось обновить доступ. Попробуй ещё раз.')); } }} showToast={setError} />
+    <footer className="maintenance-footer"><span>Совет Первых местного отделения города Екатеринбург</span>{status?.enabled && <button type="button" onClick={() => setLoginOpen(true)}><LockKeyhole size={15} aria-hidden="true" />Вход администратора</button>}</footer>
+    {status?.enabled && <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} onSuccess={session => { if (session.role === 'admin') { setLoginOpen(false); void refresh().catch(() => setError('Не удалось обновить доступ. Попробуй ещё раз.')); } }} showToast={setError} />}
   </div>;
 }
